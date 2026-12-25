@@ -1,0 +1,1382 @@
+{
+  "entries": [
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "accessibility",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "キーボードや読み上げでも使える画面か点検し、直す",
+      "ref": "refs/heads/main",
+      "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "source": {
+        "path": "skills/accessibility",
+        "repo": "addyosmani/web-quality-skills",
+        "url": "https://github.com/addyosmani/web-quality-skills.git"
+      },
+      "tree": "90b7b38a892c625d19408df411e46cca7ff3819d"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "android-testing-setup",
+      "kind": "skill",
+      "license": "Apache-2.0",
+      "purpose": "今のテストを調べ、足りない道具とテストを足す",
+      "ref": "refs/heads/main",
+      "sha": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "source": {
+        "path": "testing/testing-setup",
+        "repo": "android/skills",
+        "url": "https://github.com/android/skills.git"
+      },
+      "tree": "99a3f3d8bcd868e45306a36388fc86718fcafa6b"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "d7fa647197e2f4dc35cb66db4d1b0c2d86be13a5",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "angular-developer",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "案件の版を調べてからコードを書き、ビルドで確かめる",
+      "ref": "refs/heads/main",
+      "sha": "d7fa647197e2f4dc35cb66db4d1b0c2d86be13a5",
+      "source": {
+        "path": "angular-developer",
+        "repo": "angular/skills",
+        "url": "https://github.com/angular/skills.git"
+      },
+      "tree": "8927baf0efab7fd7f25af4caf76cc86a03ddab1e"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "840bd400cbcb64c8b64d492a144da54fc05776c5",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "critical-thinking",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "提案書や稟議書の矛盾と弱い根拠を見つけて直す",
+      "ref": "refs/heads/main",
+      "sha": "840bd400cbcb64c8b64d492a144da54fc05776c5",
+      "source": {
+        "path": "skills/critical-thinking",
+        "repo": "coji/natural-japanese",
+        "url": "https://github.com/coji/natural-japanese.git"
+      },
+      "tree": "ef6b9e911c818d6858adfd86015c952d2a902807"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "csharp-refactoring",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "動きを変えずに、名前や構造だけを直す",
+      "ref": "refs/heads/main",
+      "sha": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+      "source": {
+        "path": "plugins/dotnet/skills/csharp-refactoring",
+        "repo": "dotnet/skills",
+        "url": "https://github.com/dotnet/skills.git"
+      },
+      "tree": "ff1776639df4c3765594d63261f8691558c3da39"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "diagnosing-bugs",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "再現する手段を先に作り、原因を絞り込む",
+      "ref": "refs/heads/main",
+      "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "source": {
+        "path": "skills/engineering/diagnosing-bugs",
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "tree": "5fdd6cc53385395441910b026c72d71768e993d4"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "docx",
+      "kind": "skill",
+      "license": "Apache-2.0",
+      "purpose": "Word文書を作り、変更履歴やコメントも付ける",
+      "ref": "refs/heads/main",
+      "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "source": {
+        "path": "skills/docx",
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills.git"
+      },
+      "tree": "1ee48004300dcd1b30aa2aec2246c0b4f54c5f89"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "dotnet-webapi",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "ASP.NET CoreのAPIを、仕様書の設定込みで作る",
+      "ref": "refs/heads/main",
+      "sha": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+      "source": {
+        "path": "plugins/dotnet-aspnetcore/skills/dotnet-webapi",
+        "repo": "dotnet/skills",
+        "url": "https://github.com/dotnet/skills.git"
+      },
+      "tree": "e11445505451d5f92dd693bd60557066174a2e1c"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "f787b365ff1d86d3112d6acb124e46b2e1ba9997",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "fastapi",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "今の公式の書き方でAPIを作り、古い書き方を直す",
+      "ref": "refs/heads/master",
+      "sha": "f787b365ff1d86d3112d6acb124e46b2e1ba9997",
+      "source": {
+        "path": "fastapi/.agents/skills/fastapi",
+        "repo": "fastapi/fastapi",
+        "url": "https://github.com/fastapi/fastapi.git"
+      },
+      "tree": "b43d72b6d88a4e0fae3437c53aebf6b7adc184fb"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "flutter-apply-architecture-best-practices",
+      "kind": "skill",
+      "license": "BSD-3-Clause",
+      "purpose": "画面、状態、データ取得の役割を分けてアプリを作る",
+      "ref": "refs/heads/main",
+      "sha": "4525385100af3536abbe04230bcf2fea265ae56d",
+      "source": {
+        "path": "skills/flutter-apply-architecture-best-practices",
+        "repo": "flutter/agent-plugins",
+        "url": "https://github.com/flutter/agent-plugins.git"
+      },
+      "tree": "d5a184eff2ce5a111d4f290efd2ba5511b8a6d69"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "chatgpt",
+        "claude-chat",
+        "claude-code",
+        "codex"
+      ],
+      "id": "frontend-design",
+      "kind": "skill",
+      "license": "Apache-2.0",
+      "purpose": "題材に合う配色、書体、配置を決めてから作る",
+      "ref": "refs/heads/main",
+      "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "source": {
+        "path": "skills/frontend-design",
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills.git"
+      },
+      "tree": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "gcloud",
+      "kind": "skill",
+      "license": "Apache-2.0",
+      "purpose": "gcloudの書き方をヘルプで確かめてから実行する",
+      "ref": "refs/heads/main",
+      "sha": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+      "source": {
+        "path": "skills/cloud/gcloud",
+        "repo": "google/skills",
+        "url": "https://github.com/google/skills.git"
+      },
+      "tree": "6c610f545835a5afbf6d768160aa83b5f67401e7"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code"
+      ],
+      "id": "git-guardrails",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "pushや変更の破棄を、AIが実行する前に止める",
+      "ref": "refs/heads/main",
+      "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "source": {
+        "path": "skills/misc/git-guardrails-claude-code",
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "tree": "ceed97af09633b300826d0ca0b1464c527ec9a35"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "golang-error-handling",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "エラーの返し方と記録のしかたを、Goの作法に直す",
+      "ref": "refs/heads/main",
+      "sha": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+      "source": {
+        "path": "skills/golang-error-handling",
+        "repo": "samber/cc-skills-golang",
+        "url": "https://github.com/samber/cc-skills-golang.git"
+      },
+      "tree": "aaad19ba1ebd07b7498f30805f40ae56087d81e6"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "chatgpt",
+        "claude-chat",
+        "claude-code",
+        "codex"
+      ],
+      "id": "grilling",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "計画の穴を、AIから質問して見つける",
+      "ref": "refs/heads/main",
+      "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "source": {
+        "path": "skills/productivity/grilling",
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "tree": "cc8ff87b358cf0330007c7538574bc274154869a"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "java-junit",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "JUnitのテストを書き、落ちたテストの原因を直す",
+      "ref": "refs/heads/main",
+      "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "source": {
+        "path": "skills/java-junit",
+        "repo": "github/awesome-copilot",
+        "url": "https://github.com/github/awesome-copilot.git"
+      },
+      "tree": "f71d8d9df9c372d80e34928c381bbe152ff460bf"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "java-springboot",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "案件の版と書き方に合わせて、機能を足す・直す",
+      "ref": "refs/heads/main",
+      "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "source": {
+        "path": "skills/java-springboot",
+        "repo": "github/awesome-copilot",
+        "url": "https://github.com/github/awesome-copilot.git"
+      },
+      "tree": "a607aad8679dc3a252dd05ee44165db980ba5501"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "840bd400cbcb64c8b64d492a144da54fc05776c5",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "natural-japanese",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "AIらしい言い回しを、内容を変えずに直す",
+      "ref": "refs/heads/main",
+      "sha": "840bd400cbcb64c8b64d492a144da54fc05776c5",
+      "source": {
+        "path": "skills/natural-japanese",
+        "repo": "coji/natural-japanese",
+        "url": "https://github.com/coji/natural-japanese.git"
+      },
+      "tree": "241c4686386f82ceeb049ab72aec93f5106446fb"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "12044c3a03f7f0d9c9951e681235de21ed99db83",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "nihongo",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "メールから資料まで、相手に合う日本語で書く",
+      "ref": "refs/heads/main",
+      "sha": "12044c3a03f7f0d9c9951e681235de21ed99db83",
+      "source": {
+        "path": "nihongo",
+        "repo": "AnIT012/nihongo",
+        "url": "https://github.com/AnIT012/nihongo.git"
+      },
+      "tree": "4331df733d8480984d8e4054f57a655f3453e804"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "80b0da77af6efaed18e8741d9905cac5b95ead08",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "node",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "Node.jsのAPIやバッチを、止まりにくい形で書く",
+      "ref": "refs/heads/main",
+      "sha": "80b0da77af6efaed18e8741d9905cac5b95ead08",
+      "source": {
+        "path": "skills/node",
+        "repo": "mcollina/skills",
+        "url": "https://github.com/mcollina/skills.git"
+      },
+      "tree": "359e8c0e1843122275c113174cd6459967d3cb4f"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "optimizing-ef-core-queries",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "SQLの出しすぎや、読み込みすぎを見つける",
+      "ref": "refs/heads/main",
+      "sha": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+      "source": {
+        "path": "plugins/dotnet-data/skills/optimizing-ef-core-queries",
+        "repo": "dotnet/skills",
+        "url": "https://github.com/dotnet/skills.git"
+      },
+      "tree": "c3370498ed92a4e4cb113748c66c63911e6c80e4"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "a57920e5dc3d460335677758a92ec7da0f5bb862",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "chatgpt",
+        "claude-chat",
+        "claude-code",
+        "codex"
+      ],
+      "id": "php-best-practices",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "PHPの版を確かめ、型・安全・設計の面から直す",
+      "ref": "refs/heads/main",
+      "sha": "a57920e5dc3d460335677758a92ec7da0f5bb862",
+      "source": {
+        "path": "skills/php-best-practices",
+        "repo": "AsyrafHussin/agent-skills",
+        "url": "https://github.com/AsyrafHussin/agent-skills.git"
+      },
+      "tree": "4e2b28a3f156618a36e0e0940bab060d3e160a52"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "pptx",
+      "kind": "skill",
+      "license": "Apache-2.0",
+      "purpose": "スライドを作り、文字のはみ出しを画像で確かめる",
+      "ref": "refs/heads/main",
+      "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "source": {
+        "path": "skills/pptx",
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills.git"
+      },
+      "tree": "1c0176bffc8752e4c4a22eaa8e142a55cc178990"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "pr",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "変更の図、前後の証拠、戻しやすさを1枚にまとめる",
+      "ref": "refs/heads/main",
+      "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "source": {
+        "path": "skills/engineering/pr",
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "tree": "00b896d811adffad747c7ca30078d909d60c7f93"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "ruff",
+      "kind": "skill",
+      "license": "Apache-2.0 OR MIT",
+      "purpose": "ルール違反と書式の乱れを見つけ、直せる分を直す",
+      "ref": "refs/heads/main",
+      "sha": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
+      "source": {
+        "path": "plugins/astral/skills/ruff",
+        "repo": "astral-sh/agent-plugins",
+        "url": "https://github.com/astral-sh/agent-plugins.git"
+      },
+      "tree": "c561da3704d8c273e79c564ca6794d048a1002c4"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "6bc9c0e69772c3511c424a063e78f396566927dd",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "codex"
+      ],
+      "id": "security-review",
+      "kind": "skill",
+      "license": "Apache-2.0 AND CC-BY-SA-4.0",
+      "purpose": "外から悪用できる書き方を探す",
+      "ref": "refs/heads/main",
+      "sha": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "source": {
+        "path": "skills/security-review",
+        "repo": "getsentry/skills",
+        "url": "https://github.com/getsentry/skills.git"
+      },
+      "tree": "7806c573500d4d254edb421542307b5b33b6a804"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "show-me",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "話している内容を、図や短い略図に直す",
+      "ref": "refs/heads/main",
+      "sha": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "source": {
+        "path": "plugins/show-me/skills/show-me",
+        "repo": "humanlayer/skills",
+        "url": "https://github.com/humanlayer/skills.git"
+      },
+      "tree": "362200ac2fb3c17b765049444e88de73767e6d08"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "source-driven-development",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "使う版の公式文書を開き、出典を付けて実装する",
+      "ref": "refs/heads/main",
+      "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "source": {
+        "path": "skills/source-driven-development",
+        "repo": "addyosmani/agent-skills",
+        "url": "https://github.com/addyosmani/agent-skills.git"
+      },
+      "tree": "6dc5f4dc875a4fcd7829fd4eb4c75c43a729bfe0"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "sql-object-impact-analysis",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "表や列やストアドを使っている場所を洗い出す",
+      "ref": "refs/heads/main",
+      "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "source": {
+        "path": "skills/sql-object-impact-analysis",
+        "repo": "github/awesome-copilot",
+        "url": "https://github.com/github/awesome-copilot.git"
+      },
+      "tree": "110310aecf4268c9b6ec785b6fc56e58fa4d73a7"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "chatgpt",
+        "claude-chat",
+        "claude-code",
+        "codex"
+      ],
+      "id": "supabase-postgres-best-practices",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "表の設計、索引、権限を、良い例と悪い例で直す",
+      "ref": "refs/heads/main",
+      "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "source": {
+        "path": "skills/supabase-postgres-best-practices",
+        "repo": "supabase/agent-skills",
+        "url": "https://github.com/supabase/agent-skills.git"
+      },
+      "tree": "27bde25111c4cd5e6f803fc9db5fbffe27bb26cf"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "f2920b63995263f57b3e198674e89a602efba6d2",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "swiftui-pro",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "古いAPI、使いにくさ、遅くなる書き方を指摘する",
+      "ref": "refs/heads/main",
+      "sha": "f2920b63995263f57b3e198674e89a602efba6d2",
+      "source": {
+        "path": "swiftui-pro",
+        "repo": "twostraws/SwiftUI-Agent-Skill",
+        "url": "https://github.com/twostraws/SwiftUI-Agent-Skill.git"
+      },
+      "tree": "1a9d5b3dfc4051b6d9ce252d58e32f1ec39b12f5"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "tdd",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "失敗するテストを1つ書き、通す分だけ実装する",
+      "ref": "refs/heads/main",
+      "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "source": {
+        "path": "skills/engineering/tdd",
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "tree": "c1721392e602fd19c205036c1e79a375ffca7690"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "teach",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "知らない技術を、短い教材で少しずつ学ぶ",
+      "ref": "refs/heads/main",
+      "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "source": {
+        "path": "skills/productivity/teach",
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "tree": "7ae07617979cbb2ad1a90bc4668c2f4f60538e30"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "chatgpt",
+        "claude-chat",
+        "claude-code",
+        "codex"
+      ],
+      "id": "terraform-style-guide",
+      "kind": "skill",
+      "license": "MPL-2.0",
+      "purpose": "Terraformを、HashiCorpの公式の書き方でそろえる",
+      "ref": "refs/heads/main",
+      "sha": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+      "source": {
+        "path": "plugins/terraform/skills/terraform-style-guide",
+        "repo": "hashicorp/agent-skills",
+        "url": "https://github.com/hashicorp/agent-skills.git"
+      },
+      "tree": "e065e597ff55b717f0d74320448057b0cd6659d4"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "chatgpt",
+        "claude-chat",
+        "claude-code",
+        "codex"
+      ],
+      "id": "to-questionnaire",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "自分で決められないことを、相手への質問票にする",
+      "ref": "refs/heads/main",
+      "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "source": {
+        "path": "skills/productivity/to-questionnaire",
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "tree": "46dfbeeba12a9e52eef446676f42e7551023d9a9"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "uv",
+      "kind": "skill",
+      "license": "Apache-2.0 OR MIT",
+      "purpose": "uvで部品の追加、版の固定、実行をそろえる",
+      "ref": "refs/heads/main",
+      "sha": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
+      "source": {
+        "path": "plugins/astral/skills/uv",
+        "repo": "astral-sh/agent-plugins",
+        "url": "https://github.com/astral-sh/agent-plugins.git"
+      },
+      "tree": "46f8fea3384b4d49360a1ad91bf2325ee3736ede"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "chatgpt",
+        "claude-chat",
+        "claude-code",
+        "codex"
+      ],
+      "id": "vercel-react-best-practices",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "表示が遅くなる書き方を避ける、約70の決まり",
+      "ref": "refs/heads/main",
+      "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "source": {
+        "path": "skills/react-best-practices",
+        "repo": "vercel-labs/agent-skills",
+        "url": "https://github.com/vercel-labs/agent-skills.git"
+      },
+      "tree": "a77b7afc12ff3069c9742c7e821e03657c1ebd39"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "vercel-react-native-skills",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "React Nativeの一覧、動き、画面遷移を軽くする",
+      "ref": "refs/heads/main",
+      "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "source": {
+        "path": "skills/react-native-skills",
+        "repo": "vercel-labs/agent-skills",
+        "url": "https://github.com/vercel-labs/agent-skills.git"
+      },
+      "tree": "4b7d85b94b5ecfe2c26a872647fcbebe74b090c2"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "verification-before-completion",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "確認のコマンドを動かし、結果を見てから完了と言う",
+      "ref": "refs/heads/main",
+      "sha": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "source": {
+        "path": "skills/verification-before-completion",
+        "repo": "obra/superpowers",
+        "url": "https://github.com/obra/superpowers.git"
+      },
+      "tree": "a4cb0b69aaefeab540947a7f1642bdaad810e37a"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "chatgpt",
+        "claude-chat",
+        "claude-code",
+        "codex"
+      ],
+      "id": "vue-best-practices",
+      "kind": "skill",
+      "license": "MIT",
+      "purpose": "状態の持ち主と部品の分け方を決め、Vue 3の推奨形で書く",
+      "ref": "refs/heads/main",
+      "sha": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+      "source": {
+        "path": "skills/vue-best-practices",
+        "repo": "vuejs-ai/skills",
+        "url": "https://github.com/vuejs-ai/skills.git"
+      },
+      "tree": "d251ab000793b8d7f982600b8b93caa865bb57de"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "webapp-testing",
+      "kind": "skill",
+      "license": "Apache-2.0",
+      "purpose": "手元のWebアプリを開き、押して、画面を撮る",
+      "ref": "refs/heads/main",
+      "sha": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+      "source": {
+        "path": "skills/webapp-testing",
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills.git"
+      },
+      "tree": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "wp-block-themes",
+      "kind": "skill",
+      "license": "GPL-2.0-or-later",
+      "purpose": "theme.jsonとテンプレートを、安全に直す",
+      "ref": "refs/heads/trunk",
+      "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+      "source": {
+        "path": "skills/wp-block-themes",
+        "repo": "WordPress/agent-skills",
+        "url": "https://github.com/WordPress/agent-skills.git"
+      },
+      "tree": "dc1a278ca5e02d543252f186286549ba9a24b8f9"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "wp-plugin-development",
+      "kind": "skill",
+      "license": "GPL-2.0-or-later",
+      "purpose": "フック、設定画面、安全な入出力の型に沿って書く",
+      "ref": "refs/heads/trunk",
+      "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+      "source": {
+        "path": "skills/wp-plugin-development",
+        "repo": "WordPress/agent-skills",
+        "url": "https://github.com/WordPress/agent-skills.git"
+      },
+      "tree": "80b5aa0ab920f4635233a3b658cc25c563024ae1"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "wp-project-triage",
+      "kind": "skill",
+      "license": "GPL-2.0-or-later",
+      "purpose": "テーマかプラグインか、何が使われているかを調べる",
+      "ref": "refs/heads/trunk",
+      "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+      "source": {
+        "path": "skills/wp-project-triage",
+        "repo": "WordPress/agent-skills",
+        "url": "https://github.com/WordPress/agent-skills.git"
+      },
+      "tree": "ae37f5f5e02a2e280290abc2e093dad864415acd"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+        "tools": [
+          "pattern-search@2026-12-23",
+          "reading@2026-12-23",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "wp-wpcli-and-ops",
+      "kind": "skill",
+      "license": "GPL-2.0-or-later",
+      "purpose": "置換、書き出し、更新を、手順を踏んで行う",
+      "ref": "refs/heads/trunk",
+      "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+      "source": {
+        "path": "skills/wp-wpcli-and-ops",
+        "repo": "WordPress/agent-skills",
+        "url": "https://github.com/WordPress/agent-skills.git"
+      },
+      "tree": "de73719a1fae0215e994fe91bd392627dd1d7591"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "xlsx",
+      "kind": "skill",
+      "license": "Apache-2.0",
+      "purpose": "数式入りのExcelを作り、計算エラーを確かめる",
+      "ref": "refs/heads/main",
+      "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "source": {
+        "path": "skills/xlsx",
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills.git"
+      },
+      "tree": "aad9fca510bd437479fdd5f55cbd70247f7b5780"
+    },
+    {
+      "audit": {
+        "date": "2026-12-25",
+        "sha": "c39bffbcac7461f8d93c4f7c0c379d691ad947bc",
+        "tools": [
+          "pattern-search@2026-12-25",
+          "reading@2026-12-25",
+          "cisco-skill-scanner@2.3.4",
+          "gitleaks@8.30.1"
+        ],
+        "verdict": "pass-with-notes"
+      },
+      "harnesses": [
+        "claude-code",
+        "codex"
+      ],
+      "id": "yomiyasu",
+      "kind": "skill",
+      "license": "MIT AND Unicode-3.0",
+      "purpose": "AIが書いた日本語を、意味を保って読みやすく直す",
+      "ref": "refs/heads/main",
+      "sha": "c39bffbcac7461f8d93c4f7c0c379d691ad947bc",
+      "source": {
+        "path": "skills/yomiyasu",
+        "repo": "nanaism/yomiyasu",
+        "url": "https://github.com/nanaism/yomiyasu.git"
+      },
+      "tree": "f59cc8e382e7c836387b92287b874d94eb779c9f"
+    }
+  ],
+  "version": 1
+}

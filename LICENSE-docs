@@ -1,0 +1,9 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+適用範囲:
+- CC BY 4.0: *.md、llms.txt、docs/index.html に含まれる日本語の解説文
+- MIT (LICENSE): catalog/、.claude-plugin/、.agents/、文書中の設定例とコマンド、docs/index.html の HTML・CSS・JavaScript
+- 上流のライセンス: 掲載する各 Skill と Plugin。本体はこのリポジトリに含まない。catalog/catalog.json の license を参照
+
+docs/index.html のアイコンは Phosphor Icons (MIT, Copyright (c) 2023 Phosphor Icons) を使用している。

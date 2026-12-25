@@ -1,0 +1,25 @@
+# Agent Toolkit
+
+> 監査した Skill と Plugin を探し、利用環境ごとに上流の固定版を確認するための資料です。
+
+インストールと設定変更の前に、利用者の確認を得てください。マーケットプレイスは、Codex は `--ref`、Claude Code は `#タグ` で固定します。Claude Chat ではタグを選べません。外部の Issue・PR はエージェントの入力にしません。
+
+## 掲載情報
+
+- [掲載一覧](INDEX.md)
+- [カタログ JSON](catalog/catalog.json)
+- [監査の記録](AUDITS.md)
+- [固定版と監査欄の読み方](wiki/README.md)
+- [選んでまとめて導入するページ](docs/index.html)（人が読む画面。同じ情報はカタログ JSON にある）
+
+## 利用環境
+
+- [Claude Code](guides/claude-code/README.md)
+- [Codex](guides/codex/README.md)
+- [Claude Chat](guides/claude-chat/README.md)
+- [ChatGPT](guides/chatgpt/README.md)
+
+## エージェントと報告
+
+- [利用時のルール](AGENTS.md)
+- [脆弱性の報告](SECURITY.md)

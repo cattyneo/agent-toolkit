@@ -1,0 +1,48 @@
+# Codex 向けの掲載一覧
+
+- [accessibility](https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/accessibility)（skill・MIT）キーボードや読み上げでも使える画面か点検し、直す
+- [android-testing-setup](https://github.com/android/skills/tree/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/testing/testing-setup)（skill・Apache-2.0）今のテストを調べ、足りない道具とテストを足す
+- [angular-developer](https://github.com/angular/skills/tree/d7fa647197e2f4dc35cb66db4d1b0c2d86be13a5/angular-developer)（skill・MIT）案件の版を調べてからコードを書き、ビルドで確かめる
+- [critical-thinking](https://github.com/coji/natural-japanese/tree/840bd400cbcb64c8b64d492a144da54fc05776c5/skills/critical-thinking)（skill・MIT）提案書や稟議書の矛盾と弱い根拠を見つけて直す
+- [csharp-refactoring](https://github.com/dotnet/skills/tree/33c0c744b09ba5c8c0f73b0ec12cbedbc8806412/plugins/dotnet/skills/csharp-refactoring)（skill・MIT）動きを変えずに、名前や構造だけを直す
+- [diagnosing-bugs](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/diagnosing-bugs)（skill・MIT）再現する手段を先に作り、原因を絞り込む
+- [docx](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/docx)（skill・Apache-2.0）Word文書を作り、変更履歴やコメントも付ける
+- [dotnet-webapi](https://github.com/dotnet/skills/tree/33c0c744b09ba5c8c0f73b0ec12cbedbc8806412/plugins/dotnet-aspnetcore/skills/dotnet-webapi)（skill・MIT）ASP.NET CoreのAPIを、仕様書の設定込みで作る
+- [fastapi](https://github.com/fastapi/fastapi/tree/f787b365ff1d86d3112d6acb124e46b2e1ba9997/fastapi/.agents/skills/fastapi)（skill・MIT）今の公式の書き方でAPIを作り、古い書き方を直す
+- [flutter-apply-architecture-best-practices](https://github.com/flutter/agent-plugins/tree/4525385100af3536abbe04230bcf2fea265ae56d/skills/flutter-apply-architecture-best-practices)（skill・BSD-3-Clause）画面、状態、データ取得の役割を分けてアプリを作る
+- [frontend-design](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design)（skill・Apache-2.0）題材に合う配色、書体、配置を決めてから作る
+- [gcloud](https://github.com/google/skills/tree/89b3b354b947a4a19d5f729591f52c4542526eb4/skills/cloud/gcloud)（skill・Apache-2.0）gcloudの書き方をヘルプで確かめてから実行する
+- [golang-error-handling](https://github.com/samber/cc-skills-golang/tree/545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf/skills/golang-error-handling)（skill・MIT）エラーの返し方と記録のしかたを、Goの作法に直す
+- [grilling](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92/skills/productivity/grilling)（skill・MIT）計画の穴を、AIから質問して見つける
+- [java-junit](https://github.com/github/awesome-copilot/tree/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-junit)（skill・MIT）JUnitのテストを書き、落ちたテストの原因を直す
+- [java-springboot](https://github.com/github/awesome-copilot/tree/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-springboot)（skill・MIT）案件の版と書き方に合わせて、機能を足す・直す
+- [natural-japanese](https://github.com/coji/natural-japanese/tree/840bd400cbcb64c8b64d492a144da54fc05776c5/skills/natural-japanese)（skill・MIT）AIらしい言い回しを、内容を変えずに直す
+- [nihongo](https://github.com/AnIT012/nihongo/tree/12044c3a03f7f0d9c9951e681235de21ed99db83/nihongo)（skill・MIT）メールから資料まで、相手に合う日本語で書く
+- [node](https://github.com/mcollina/skills/tree/80b0da77af6efaed18e8741d9905cac5b95ead08/skills/node)（skill・MIT）Node.jsのAPIやバッチを、止まりにくい形で書く
+- [optimizing-ef-core-queries](https://github.com/dotnet/skills/tree/33c0c744b09ba5c8c0f73b0ec12cbedbc8806412/plugins/dotnet-data/skills/optimizing-ef-core-queries)（skill・MIT）SQLの出しすぎや、読み込みすぎを見つける
+- [php-best-practices](https://github.com/AsyrafHussin/agent-skills/tree/a57920e5dc3d460335677758a92ec7da0f5bb862/skills/php-best-practices)（skill・MIT）PHPの版を確かめ、型・安全・設計の面から直す
+- [pptx](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pptx)（skill・Apache-2.0）スライドを作り、文字のはみ出しを画像で確かめる
+- [pr](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/pr)（skill・MIT）変更の図、前後の証拠、戻しやすさを1枚にまとめる
+- [ruff](https://github.com/astral-sh/agent-plugins/tree/5909ea5a409ca1c5cd089c5129fcd0c3467cf67f/plugins/astral/skills/ruff)（skill・Apache-2.0 OR MIT）ルール違反と書式の乱れを見つけ、直せる分を直す
+- [security-review](https://github.com/getsentry/skills/tree/6bc9c0e69772c3511c424a063e78f396566927dd/skills/security-review)（skill・Apache-2.0 AND CC-BY-SA-4.0）外から悪用できる書き方を探す
+- [show-me](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me/skills/show-me)（skill・MIT）話している内容を、図や短い略図に直す
+- [source-driven-development](https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/source-driven-development)（skill・MIT）使う版の公式文書を開き、出典を付けて実装する
+- [sql-object-impact-analysis](https://github.com/github/awesome-copilot/tree/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/sql-object-impact-analysis)（skill・MIT）表や列やストアドを使っている場所を洗い出す
+- [supabase-postgres-best-practices](https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices)（skill・MIT）表の設計、索引、権限を、良い例と悪い例で直す
+- [swiftui-pro](https://github.com/twostraws/SwiftUI-Agent-Skill/tree/f2920b63995263f57b3e198674e89a602efba6d2/swiftui-pro)（skill・MIT）古いAPI、使いにくさ、遅くなる書き方を指摘する
+- [tdd](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/tdd)（skill・MIT）失敗するテストを1つ書き、通す分だけ実装する
+- [teach](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/teach)（skill・MIT）知らない技術を、短い教材で少しずつ学ぶ
+- [terraform-style-guide](https://github.com/hashicorp/agent-skills/tree/5e30fa5c867ba6777c37e4206babfd08049c396f/plugins/terraform/skills/terraform-style-guide)（skill・MPL-2.0）Terraformを、HashiCorpの公式の書き方でそろえる
+- [to-questionnaire](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/to-questionnaire)（skill・MIT）自分で決められないことを、相手への質問票にする
+- [uv](https://github.com/astral-sh/agent-plugins/tree/5909ea5a409ca1c5cd089c5129fcd0c3467cf67f/plugins/astral/skills/uv)（skill・Apache-2.0 OR MIT）uvで部品の追加、版の固定、実行をそろえる
+- [vercel-react-best-practices](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices)（skill・MIT）表示が遅くなる書き方を避ける、約70の決まり
+- [vercel-react-native-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-native-skills)（skill・MIT）React Nativeの一覧、動き、画面遷移を軽くする
+- [verification-before-completion](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion)（skill・MIT）確認のコマンドを動かし、結果を見てから完了と言う
+- [vue-best-practices](https://github.com/vuejs-ai/skills/tree/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices)（skill・MIT）状態の持ち主と部品の分け方を決め、Vue 3の推奨形で書く
+- [webapp-testing](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/webapp-testing)（skill・Apache-2.0）手元のWebアプリを開き、押して、画面を撮る
+- [wp-block-themes](https://github.com/WordPress/agent-skills/tree/e6d9f2b65f9d18c991c697423268418bf73cd498/skills/wp-block-themes)（skill・GPL-2.0-or-later）theme.jsonとテンプレートを、安全に直す
+- [wp-plugin-development](https://github.com/WordPress/agent-skills/tree/e6d9f2b65f9d18c991c697423268418bf73cd498/skills/wp-plugin-development)（skill・GPL-2.0-or-later）フック、設定画面、安全な入出力の型に沿って書く
+- [wp-project-triage](https://github.com/WordPress/agent-skills/tree/e6d9f2b65f9d18c991c697423268418bf73cd498/skills/wp-project-triage)（skill・GPL-2.0-or-later）テーマかプラグインか、何が使われているかを調べる
+- [wp-wpcli-and-ops](https://github.com/WordPress/agent-skills/tree/e6d9f2b65f9d18c991c697423268418bf73cd498/skills/wp-wpcli-and-ops)（skill・GPL-2.0-or-later）置換、書き出し、更新を、手順を踏んで行う
+- [xlsx](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/xlsx)（skill・Apache-2.0）数式入りのExcelを作り、計算エラーを確かめる
+- [yomiyasu](https://github.com/nanaism/yomiyasu/tree/c39bffbcac7461f8d93c4f7c0c379d691ad947bc/skills/yomiyasu)（skill・MIT AND Unicode-3.0）AIが書いた日本語を、意味を保って読みやすく直す

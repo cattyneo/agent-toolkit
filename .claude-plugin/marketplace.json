@@ -1,0 +1,653 @@
+{
+  "description": "Audited skills and plugins pinned to Git commits.",
+  "name": "agent-toolkit",
+  "owner": {
+    "name": "Agent Toolkit"
+  },
+  "plugins": [
+    {
+      "description": "キーボードや読み上げでも使える画面か点検し、直す",
+      "name": "accessibility",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/accessibility",
+        "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/web-quality-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "今のテストを調べ、足りない道具とテストを足す",
+      "name": "android-testing-setup",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "testing/testing-setup",
+        "sha": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+        "source": "git-subdir",
+        "url": "https://github.com/android/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "案件の版を調べてからコードを書き、ビルドで確かめる",
+      "name": "angular-developer",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "angular-developer",
+        "sha": "d7fa647197e2f4dc35cb66db4d1b0c2d86be13a5",
+        "source": "git-subdir",
+        "url": "https://github.com/angular/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "提案書や稟議書の矛盾と弱い根拠を見つけて直す",
+      "name": "critical-thinking",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/critical-thinking",
+        "sha": "840bd400cbcb64c8b64d492a144da54fc05776c5",
+        "source": "git-subdir",
+        "url": "https://github.com/coji/natural-japanese.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "動きを変えずに、名前や構造だけを直す",
+      "name": "csharp-refactoring",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "plugins/dotnet/skills/csharp-refactoring",
+        "sha": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+        "source": "git-subdir",
+        "url": "https://github.com/dotnet/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "再現する手段を先に作り、原因を絞り込む",
+      "name": "diagnosing-bugs",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/engineering/diagnosing-bugs",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "Word文書を作り、変更履歴やコメントも付ける",
+      "name": "docx",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/docx",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "ASP.NET CoreのAPIを、仕様書の設定込みで作る",
+      "name": "dotnet-webapi",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "plugins/dotnet-aspnetcore/skills/dotnet-webapi",
+        "sha": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+        "source": "git-subdir",
+        "url": "https://github.com/dotnet/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "今の公式の書き方でAPIを作り、古い書き方を直す",
+      "name": "fastapi",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "fastapi/.agents/skills/fastapi",
+        "sha": "f787b365ff1d86d3112d6acb124e46b2e1ba9997",
+        "source": "git-subdir",
+        "url": "https://github.com/fastapi/fastapi.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "画面、状態、データ取得の役割を分けてアプリを作る",
+      "name": "flutter-apply-architecture-best-practices",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/flutter-apply-architecture-best-practices",
+        "sha": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "source": "git-subdir",
+        "url": "https://github.com/flutter/agent-plugins.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "題材に合う配色、書体、配置を決めてから作る",
+      "name": "frontend-design",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/frontend-design",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "gcloudの書き方をヘルプで確かめてから実行する",
+      "name": "gcloud",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/cloud/gcloud",
+        "sha": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+        "source": "git-subdir",
+        "url": "https://github.com/google/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "pushや変更の破棄を、AIが実行する前に止める",
+      "name": "git-guardrails",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/misc/git-guardrails-claude-code",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "エラーの返し方と記録のしかたを、Goの作法に直す",
+      "name": "golang-error-handling",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/golang-error-handling",
+        "sha": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "source": "git-subdir",
+        "url": "https://github.com/samber/cc-skills-golang.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "計画の穴を、AIから質問して見つける",
+      "name": "grilling",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/productivity/grilling",
+        "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "JUnitのテストを書き、落ちたテストの原因を直す",
+      "name": "java-junit",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/java-junit",
+        "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+        "source": "git-subdir",
+        "url": "https://github.com/github/awesome-copilot.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "案件の版と書き方に合わせて、機能を足す・直す",
+      "name": "java-springboot",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/java-springboot",
+        "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+        "source": "git-subdir",
+        "url": "https://github.com/github/awesome-copilot.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "AIらしい言い回しを、内容を変えずに直す",
+      "name": "natural-japanese",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/natural-japanese",
+        "sha": "840bd400cbcb64c8b64d492a144da54fc05776c5",
+        "source": "git-subdir",
+        "url": "https://github.com/coji/natural-japanese.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "メールから資料まで、相手に合う日本語で書く",
+      "name": "nihongo",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "nihongo",
+        "sha": "12044c3a03f7f0d9c9951e681235de21ed99db83",
+        "source": "git-subdir",
+        "url": "https://github.com/AnIT012/nihongo.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "Node.jsのAPIやバッチを、止まりにくい形で書く",
+      "name": "node",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/node",
+        "sha": "80b0da77af6efaed18e8741d9905cac5b95ead08",
+        "source": "git-subdir",
+        "url": "https://github.com/mcollina/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "SQLの出しすぎや、読み込みすぎを見つける",
+      "name": "optimizing-ef-core-queries",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "plugins/dotnet-data/skills/optimizing-ef-core-queries",
+        "sha": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+        "source": "git-subdir",
+        "url": "https://github.com/dotnet/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "PHPの版を確かめ、型・安全・設計の面から直す",
+      "name": "php-best-practices",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/php-best-practices",
+        "sha": "a57920e5dc3d460335677758a92ec7da0f5bb862",
+        "source": "git-subdir",
+        "url": "https://github.com/AsyrafHussin/agent-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "スライドを作り、文字のはみ出しを画像で確かめる",
+      "name": "pptx",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/pptx",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "変更の図、前後の証拠、戻しやすさを1枚にまとめる",
+      "name": "pr",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/engineering/pr",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "ルール違反と書式の乱れを見つけ、直せる分を直す",
+      "name": "ruff",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "plugins/astral/skills/ruff",
+        "sha": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
+        "source": "git-subdir",
+        "url": "https://github.com/astral-sh/agent-plugins.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "話している内容を、図や短い略図に直す",
+      "name": "show-me",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "plugins/show-me/skills/show-me",
+        "sha": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+        "source": "git-subdir",
+        "url": "https://github.com/humanlayer/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "使う版の公式文書を開き、出典を付けて実装する",
+      "name": "source-driven-development",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/source-driven-development",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/agent-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "表や列やストアドを使っている場所を洗い出す",
+      "name": "sql-object-impact-analysis",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/sql-object-impact-analysis",
+        "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+        "source": "git-subdir",
+        "url": "https://github.com/github/awesome-copilot.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "表の設計、索引、権限を、良い例と悪い例で直す",
+      "name": "supabase-postgres-best-practices",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/supabase-postgres-best-practices",
+        "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+        "source": "git-subdir",
+        "url": "https://github.com/supabase/agent-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "古いAPI、使いにくさ、遅くなる書き方を指摘する",
+      "name": "swiftui-pro",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "swiftui-pro",
+        "sha": "f2920b63995263f57b3e198674e89a602efba6d2",
+        "source": "git-subdir",
+        "url": "https://github.com/twostraws/SwiftUI-Agent-Skill.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "失敗するテストを1つ書き、通す分だけ実装する",
+      "name": "tdd",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/engineering/tdd",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "知らない技術を、短い教材で少しずつ学ぶ",
+      "name": "teach",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/productivity/teach",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "Terraformを、HashiCorpの公式の書き方でそろえる",
+      "name": "terraform-style-guide",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "plugins/terraform/skills/terraform-style-guide",
+        "sha": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+        "source": "git-subdir",
+        "url": "https://github.com/hashicorp/agent-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "自分で決められないことを、相手への質問票にする",
+      "name": "to-questionnaire",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/productivity/to-questionnaire",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "uvで部品の追加、版の固定、実行をそろえる",
+      "name": "uv",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "plugins/astral/skills/uv",
+        "sha": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
+        "source": "git-subdir",
+        "url": "https://github.com/astral-sh/agent-plugins.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "表示が遅くなる書き方を避ける、約70の決まり",
+      "name": "vercel-react-best-practices",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/react-best-practices",
+        "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/agent-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "React Nativeの一覧、動き、画面遷移を軽くする",
+      "name": "vercel-react-native-skills",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/react-native-skills",
+        "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/agent-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "確認のコマンドを動かし、結果を見てから完了と言う",
+      "name": "verification-before-completion",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/verification-before-completion",
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "状態の持ち主と部品の分け方を決め、Vue 3の推奨形で書く",
+      "name": "vue-best-practices",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/vue-best-practices",
+        "sha": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+        "source": "git-subdir",
+        "url": "https://github.com/vuejs-ai/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "手元のWebアプリを開き、押して、画面を撮る",
+      "name": "webapp-testing",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/webapp-testing",
+        "sha": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "theme.jsonとテンプレートを、安全に直す",
+      "name": "wp-block-themes",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/wp-block-themes",
+        "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+        "source": "git-subdir",
+        "url": "https://github.com/WordPress/agent-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "フック、設定画面、安全な入出力の型に沿って書く",
+      "name": "wp-plugin-development",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/wp-plugin-development",
+        "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+        "source": "git-subdir",
+        "url": "https://github.com/WordPress/agent-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "テーマかプラグインか、何が使われているかを調べる",
+      "name": "wp-project-triage",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/wp-project-triage",
+        "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+        "source": "git-subdir",
+        "url": "https://github.com/WordPress/agent-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "置換、書き出し、更新を、手順を踏んで行う",
+      "name": "wp-wpcli-and-ops",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/wp-wpcli-and-ops",
+        "sha": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+        "source": "git-subdir",
+        "url": "https://github.com/WordPress/agent-skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "数式入りのExcelを作り、計算エラーを確かめる",
+      "name": "xlsx",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/xlsx",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git"
+      },
+      "strict": false
+    },
+    {
+      "description": "AIが書いた日本語を、意味を保って読みやすく直す",
+      "name": "yomiyasu",
+      "skills": [
+        "./"
+      ],
+      "source": {
+        "path": "skills/yomiyasu",
+        "sha": "c39bffbcac7461f8d93c4f7c0c379d691ad947bc",
+        "source": "git-subdir",
+        "url": "https://github.com/nanaism/yomiyasu.git"
+      },
+      "strict": false
+    }
+  ]
+}

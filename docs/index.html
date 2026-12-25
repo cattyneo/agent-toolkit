@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Skillの買い物かご</title>
+<meta name="claude:search" content="AIエージェント用のSkillを、日本語の解説を読みながら選び、かごに入れてまとめて導入できるカタログ。目的と言語・FWの両方で引け、確認の一覧から導入、確認、削除の手順まで進める。白と紺の静かな一覧画面。Skillカタログ、プラグインのインストーラー。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="解説を読みながらSkillを選び、まとめて導入できるカタログ。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c0e'/%3E%3Cpath d='M7 13h18l-2 11H9zM11 13l4-7M21 13l-4-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=LINE+Seed+JP:wght@400;700;800&family=Noto+Sans+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* Neo Web v0.5 の値と部品。このページ用に書体の指定と明暗の既定だけ変えている */
+:root{color-scheme:light;--font-sans:"LINE Seed JP","Noto Sans JP","Hiragino Sans",Meiryo,sans-serif;--font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-7: 28px; --space-10: 40px; --space-18: 72px; --space-28: 112px; --radius-0: 0; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-full: 999px; --duration-fast: 160ms; --duration-base: 240ms; --paper: #f6f6f4; --paper-raised: #ffffff; --paper-raised-2: #fbfbfa; --paper-overlay: #ffffff; --line: #e4e4e0; --line-strong: #cfcfca; --edge: #8a8f96; --ink-strong: #0b0c0e; --ink: #16181b; --ink-soft: #33373d; --muted: #555b63; --faint: #6a7079; --accent: #1f63b8; --on-accent: #ffffff; --accent-soft: #eaf1fb; --accent-line: #b9cfee; --support: #9a5800; --on-support: #ffffff; --support-soft: #fbf1e2; --positive: #11744a; --critical: #b4281f; --critical-strong: #9e2119; --critical-soft: #fbeceb; --critical-line: #efc3bf; --focus: var(--accent); --shadow-raised: 0 1px 2px rgba(16,24,40,0.05); --shadow-overlay: 0 12px 32px rgba(16,24,40,0.14), 0 0 0 1px rgba(16,24,40,0.06); --rule:#c9c9c4; --scrim:rgba(11,12,14,.4);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper: #0b0c0e; --paper-raised: #121417; --paper-raised-2: #171a1e; --paper-overlay: #1c2025; --line: #23272d; --line-strong: #343a42; --edge: #6b7480; --ink-strong: #fafbfc; --ink: #eceef0; --ink-soft: #c9ced4; --muted: #a3abb5; --faint: #8c95a0; --accent: #79b4f6; --on-accent: #06121f; --accent-soft: #15202d; --accent-line: #2f4a6b; --support: #e9b25c; --on-support: #1d1405; --support-soft: #241c10; --positive: #63c99a; --critical: #f08a80; --critical-strong: #f6a49b; --critical-soft: #2a1715; --critical-line: #5c2c27; --focus: var(--accent); --shadow-raised: inset 0 1px 0 rgba(255,255,255,0.04); --shadow-overlay: 0 12px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06); --rule:#3a414a; --scrim:rgba(0,0,0,.6);}}
+:root[data-theme="dark"]{color-scheme:dark;--paper: #0b0c0e; --paper-raised: #121417; --paper-raised-2: #171a1e; --paper-overlay: #1c2025; --line: #23272d; --line-strong: #343a42; --edge: #6b7480; --ink-strong: #fafbfc; --ink: #eceef0; --ink-soft: #c9ced4; --muted: #a3abb5; --faint: #8c95a0; --accent: #79b4f6; --on-accent: #06121f; --accent-soft: #15202d; --accent-line: #2f4a6b; --support: #e9b25c; --on-support: #1d1405; --support-soft: #241c10; --positive: #63c99a; --critical: #f08a80; --critical-strong: #f6a49b; --critical-soft: #2a1715; --critical-line: #5c2c27; --focus: var(--accent); --shadow-raised: inset 0 1px 0 rgba(255,255,255,0.04); --shadow-overlay: 0 12px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06); --rule:#3a414a; --scrim:rgba(0,0,0,.6);}
+/* Neo Web 部品。値はすべて tokens.css の変数から取る。Google Fonts は利用側で読み込む */
+
+.nw{font-family:var(--font-sans);font-size:16px;line-height:1.85;letter-spacing:.01em;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.nw *{box-sizing:border-box}
+.nw h1,.nw h2,.nw h3{word-break:auto-phrase;font-feature-settings:"palt" 1;margin:0}
+.nw :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--radius-sm)}
+
+/* Surface：カード */
+.nw-surface{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-raised);padding:var(--space-5)}
+.nw-surface--chosen{border-color:var(--accent-line);background:linear-gradient(180deg,var(--accent-soft),var(--paper-raised) 70%)}
+.nw-surface h3{font-size:17px;font-weight:700;line-height:1.55;color:var(--ink-strong)}
+.nw-surface p{margin:8px 0 0;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+.nw-overline{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--faint);margin-bottom:6px}
+/* 淡い色面（accent-soft など）の上では faint が 4.5:1 に届かないので muted にする */
+.nw-surface--chosen .nw-overline{color:var(--muted)}
+
+/* SectionHeading：節見出し */
+.nw-heading{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:700;line-height:1.45;letter-spacing:.01em;color:var(--ink-strong)}
+.nw-heading .nw-no{font-family:var(--font-mono);font-size:13px;font-weight:500;line-height:1.5;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--radius-full);padding:2px 10px;font-feature-settings:"tnum" 1}
+.nw-section{border-top:1px solid var(--rule,#3a414a);padding-top:var(--space-18)}
+.nw-lede{font-size:24px;font-weight:700;line-height:1.55;color:var(--ink-strong);margin:4px 0 16px;word-break:auto-phrase;font-feature-settings:"palt" 1}
+.nw-body{max-width:40em;color:var(--ink-soft);text-wrap:pretty;margin:0}
+.nw-body strong{color:var(--ink-strong)}
+
+/* Tag：札 */
+.nw-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:1.6;padding:1px 10px;border-radius:var(--radius-full);border:1px solid var(--line-strong);color:var(--muted);background:transparent;white-space:nowrap}
+.nw-tag--accent{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.nw-tag--support{color:var(--support);background:var(--support-soft);border:1px dashed var(--support)}
+.nw-tag--critical{color:var(--critical-strong);background:var(--critical-soft);border-color:var(--critical-line)}
+
+/* Stat：数値 */
+.nw-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.nw-stat{background:var(--paper-raised);padding:22px;display:grid;gap:6px;align-content:start}
+.nw-stat b{font-weight:700;font-size:44px;line-height:1.05;letter-spacing:-.01em;color:var(--ink-strong)}
+.nw-stat b small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted);margin-left:4px}
+.nw-stat span{font-size:14px;line-height:1.6;color:var(--muted)}
+.nw-stat--positive b{color:var(--positive)}
+
+/* ToolItem：道具の行（名前・種別・一行の要約。押すと詳しく開く） */
+.nw-items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.nw-item{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-raised)}
+.nw-item--own{border:1px dashed var(--support);box-shadow:none}
+.nw-item>details>summary,.nw-item>.nw-row{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,9em) minmax(0,1fr) 14px;align-items:center;gap:14px;padding:10px 14px;min-height:44px;list-style:none;cursor:pointer}
+.nw-item>.nw-row{grid-template-columns:minmax(0,13.5em) minmax(0,9em) minmax(0,1fr);cursor:default}
+.nw-item>details>summary::-webkit-details-marker{display:none}
+.nw-item>details>summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);transform:rotate(45deg) translateY(-3px);transition:transform var(--duration-base)}
+.nw-item>details[open]>summary::after{transform:rotate(225deg) translate(-2px,-1px)}
+.nw-item code{font-family:var(--font-mono);font-size:13.5px;font-weight:500;color:var(--accent);overflow-wrap:anywhere}
+.nw-item--own code{color:var(--support)}
+.nw-item .nw-kind{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nw-item .nw-sum{font-size:14px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nw-item .nw-detail{padding:2px 14px 14px;font-size:14.5px;line-height:1.75;color:var(--ink-soft);max-width:52em}
+.nw-item .nw-detail p{margin:0 0 6px}
+@media (max-width:720px){
+  .nw-item>details>summary,.nw-item>.nw-row{grid-template-columns:minmax(0,1fr) 14px;gap:2px 10px}
+  .nw-item .nw-kind{grid-row:2}.nw-item .nw-sum{grid-row:3;white-space:normal}
+  .nw-item>details>summary::after{grid-column:2;grid-row:1/4}
+}
+
+/* Grid：区画の格子。最後の行に空きを作らない（data-cols と同じ列数で、端数は最後の要素を広げる） */
+.nw-grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.nw-grid>*{background:var(--paper-raised);padding:var(--space-5)}
+.nw-grid[data-cols="2"]{--cols:2}.nw-grid[data-cols="3"]{--cols:3}.nw-grid[data-cols="4"]{--cols:4}
+.nw-grid[data-cols="2"]>:last-child:nth-child(2n+1),
+.nw-grid[data-cols="3"]>:last-child:nth-child(3n+1),
+.nw-grid[data-cols="4"]>:last-child:nth-child(4n+1){grid-column:1/-1}
+.nw-grid[data-cols="3"]>:last-child:nth-child(3n+2),
+.nw-grid[data-cols="4"]>:last-child:nth-child(4n+3){grid-column:span 2}
+.nw-grid[data-cols="4"]>:last-child:nth-child(4n+2){grid-column:span 3}
+@media (max-width:720px){.nw-grid{grid-template-columns:minmax(0,1fr)}.nw-grid>*{grid-column:auto!important}}
+
+/* Fold：開閉 */
+.nw-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px;font-size:15px;font-weight:700;color:var(--ink);background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-md);transition:background-color var(--duration-fast)}
+.nw-fold>summary::-webkit-details-marker{display:none}
+.nw-fold>summary::before{content:"+";font-family:var(--font-mono);color:var(--faint);width:12px}
+.nw-fold[open]>summary::before{content:"−"}
+.nw-fold>summary:hover{background:var(--paper-raised-2)}
+.nw-fold>summary small{font-size:13px;font-weight:400;color:var(--faint)}
+.nw-fold[open]>summary{border-color:var(--line-strong)}
+.nw-fold>div{padding:12px 4px 0;font-size:14.5px;color:var(--ink-soft)}
+
+/* Choice：選択ボタン（種類の切り替え・段階の選択） */
+.nw-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.nw-choice{font:inherit;text-align:left;cursor:pointer;display:grid;gap:4px;padding:14px 16px;background:var(--paper-raised);color:var(--ink-soft);border:1px solid var(--line);border-radius:var(--radius-md);transition:background-color var(--duration-fast),border-color var(--duration-fast)}
+.nw-choice b{display:flex;justify-content:space-between;gap:8px;font-size:16px;color:var(--ink-strong)}
+.nw-choice b small{font-family:var(--font-mono);font-weight:400;font-size:12px;color:var(--faint)}
+.nw-choice span{font-size:13.5px;line-height:1.6;color:var(--muted)}
+.nw-choice:hover{border-color:var(--edge)}
+.nw-choice[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.nw-choice[aria-pressed="true"] b small{color:var(--muted)}
+
+/* Diagram：図の枠・ノード・線 */
+.nw-fig{margin:0;background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-raised);overflow:hidden}
+.nw-fig svg{display:block;width:100%;height:auto}
+.nw-fig svg text{font-family:var(--font-sans);fill:var(--ink)}
+.nw-fig .t-s{font-size:11.5px;fill:var(--muted)}
+.nw-fig .t-m{font-family:var(--font-mono);font-size:11.5px;fill:var(--faint)}
+.nw-fig .box{rx:10px;fill:var(--paper-raised-2);stroke-width:1}
+.nw-fig .n-ext .box{stroke:var(--accent)}
+.nw-fig .n-own .box{stroke:var(--support);stroke-dasharray:5 3}
+.nw-fig .n-hum .box{stroke:var(--ink)}
+.nw-fig .edge{fill:none;stroke:var(--edge);stroke-width:1.4}
+.nw-fig .flow{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 5;animation:nw-dash 1.6s linear infinite}
+.nw-fig .frame{rx:14px;fill:none;stroke:var(--line-strong);stroke-dasharray:4 4}
+.nw-fig figcaption{font-size:13px;color:var(--faint);padding:12px 18px;border-top:1px solid var(--line)}
+@keyframes nw-dash{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){.nw-fig .flow{animation:none}}
+
+/* Bar：上部バー */
+.nw-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:10px 16px;background:color-mix(in srgb,var(--paper) 94%,transparent);border-block:1px solid var(--line);font-size:13px;color:var(--muted)}
+.nw-bar i{display:inline-block;width:20px;height:12px;border-radius:calc(var(--radius-sm) / 2);vertical-align:-1px;margin-right:6px}
+.nw-bar .sw-ext{border:1px solid var(--accent);background:var(--accent-soft)}
+.nw-bar .sw-own{border:1px dashed var(--support);background:var(--support-soft)}
+
+/* ── v0.3 操作部品 ─────────────────────────────── */
+
+/* Button：操作ボタン。主は1画面に1つ。 */
+.nw-btn{font:inherit;font-size:14px;font-weight:400;line-height:1.3;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:var(--radius-md);border:1px solid var(--line-strong);background:var(--paper-raised);color:var(--ink);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color var(--duration-fast),border-color var(--duration-fast),color var(--duration-fast),opacity var(--duration-fast)}
+.nw-btn:hover{border-color:var(--edge);background:var(--paper-raised-2)}
+.nw .nw-btn:focus-visible{border-radius:var(--radius-md)}
+.nw-btn--primary{background:var(--ink-strong);border-color:var(--ink-strong);color:var(--paper);font-weight:700}
+.nw-btn--primary:hover{background:var(--ink);border-color:var(--ink)}
+.nw-btn--quiet{background:transparent;border-color:transparent;color:var(--ink-soft)}
+.nw-btn--quiet:hover{background:var(--paper-raised-2);border-color:transparent;color:var(--ink)}
+.nw-btn--danger{background:var(--critical-soft);border-color:var(--critical-line);color:var(--critical-strong)}
+.nw-btn--danger:hover{background:var(--critical-soft);border-color:var(--critical)}
+.nw-btn--s{min-height:32px;padding:4px 12px;font-size:13px}
+.nw-btn:disabled,.nw-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.nw-btn[aria-busy="true"]{cursor:progress}
+.nw-btn[aria-busy="true"]::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:nw-spin .7s linear infinite}
+@keyframes nw-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.nw-btn[aria-busy="true"]::before{animation:none;border-right-color:currentColor;opacity:.5}}
+@media (pointer:coarse){.nw-btn{min-height:44px}.nw-btn--s{min-height:40px}}
+.nw-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+/* Field：入力欄。枠は edge（3:1 以上）。ラベルは必ず上に置く。 */
+.nw-field{display:grid;gap:6px;max-width:28em}
+.nw-field>label,.nw-field>.nw-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:400;line-height:1.3;color:var(--ink)}
+.nw-req{font-size:12px;font-weight:700;line-height:1.6;color:var(--ink-soft);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:0 6px}
+.nw-input,.nw-select,.nw-textarea{font:inherit;font-size:16px;line-height:1.5;letter-spacing:.01em;width:100%;min-height:40px;padding:8px 12px;color:var(--ink);background:var(--paper-raised);border:1px solid var(--edge);border-radius:var(--radius-md);transition:border-color var(--duration-fast)}
+.nw-input::placeholder,.nw-textarea::placeholder{color:var(--faint)}
+.nw-input:hover,.nw-select:hover,.nw-textarea:hover{border-color:var(--muted)}
+.nw .nw-input:focus-visible,.nw .nw-select:focus-visible,.nw .nw-textarea:focus-visible{border-color:var(--accent);border-radius:var(--radius-md)}
+.nw-textarea{min-height:96px;resize:vertical;line-height:1.75}
+.nw-select{appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.nw-input:disabled,.nw-select:disabled,.nw-textarea:disabled{opacity:.5;cursor:not-allowed}
+.nw-help{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+.nw-error{margin:0;font-size:13px;line-height:1.6;color:var(--critical)}
+.nw-field[data-invalid] .nw-input,.nw-field[data-invalid] .nw-select,.nw-field[data-invalid] .nw-textarea{border-color:var(--critical)}
+.nw-check{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;line-height:1.75;color:var(--ink-soft);cursor:pointer}
+.nw-check input{appearance:none;flex:none;width:18px;height:18px;margin:4px 0 0;border:1px solid var(--edge);border-radius:var(--radius-sm);background:var(--paper-raised);display:grid;place-content:center;cursor:pointer}
+.nw-check input[type="radio"]{border-radius:50%}
+.nw-check input:checked{background:var(--accent);border-color:var(--accent)}
+.nw-check input:checked::after{content:"";width:9px;height:5px;border-left:2px solid var(--on-accent);border-bottom:2px solid var(--on-accent);transform:translateY(-1px) rotate(-45deg)}
+.nw-check input[type="radio"]:checked::after{width:8px;height:8px;border:0;border-radius:50%;background:var(--on-accent);transform:none}
+
+/* Table：実データの表。見出しは overline と同じ組。数値は右寄せの等幅数字。 */
+.nw-table-wrap{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-raised);overflow:auto}
+.nw-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+.nw-table th{position:sticky;top:0;text-align:left;font-size:12px;font-weight:700;letter-spacing:.04em;line-height:1.4;color:var(--muted);background:var(--paper-raised-2);padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.nw-table td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;word-break:auto-phrase}
+/* 列が多い表は、狭い画面で潰さずに枠の中で横に送る */
+.nw-table--wide{min-width:44em}
+.nw-table tbody tr:last-child td{border-bottom:0}
+.nw-table tbody tr:hover td{background:var(--paper-raised-2)}
+.nw-table tbody tr[aria-selected="true"] td{background:var(--accent-soft)}
+.nw-table .nw-main{color:var(--ink-strong)}
+.nw-table .nw-num{text-align:right;white-space:nowrap}
+.nw-table td.nw-num{font-family:var(--font-mono);font-size:.93em;letter-spacing:0;color:var(--ink)}
+.nw-table th[aria-sort] button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nw-table th[aria-sort="ascending"] button::after,.nw-table th[aria-sort="descending"] button::after{content:"";border:4px solid transparent}
+.nw-table th[aria-sort="ascending"] button::after{border-bottom-color:var(--ink);transform:translateY(-2px)}
+.nw-table th[aria-sort="descending"] button::after{border-top-color:var(--ink);transform:translateY(2px)}
+
+/* Tabs：同じ場所で見え方を切り替える。選択中は accent の下線。 */
+.nw-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.nw-tab{font:inherit;font-size:14px;font-weight:400;line-height:1.3;min-height:40px;padding:10px 12px;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;transition:color var(--duration-fast),border-color var(--duration-fast)}
+.nw-tab:hover{color:var(--ink)}
+.nw-tab[aria-selected="true"]{color:var(--ink-strong);font-weight:700;border-bottom-color:var(--accent)}
+.nw-tab small{font-family:var(--font-mono);font-size:12px;font-weight:400;color:var(--faint);margin-left:6px}
+
+/* Toast：操作の結果を短く知らせる。色の帯は付けない。 */
+.nw-toasts{position:fixed;right:16px;bottom:16px;z-index:20;display:grid;gap:8px;width:min(360px,calc(100vw - 32px))}
+.nw-toast{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--paper-overlay);border-radius:var(--radius-md);box-shadow:var(--shadow-overlay);font-size:14.5px;line-height:1.6;color:var(--ink);animation:nw-rise var(--duration-base) cubic-bezier(.2,.7,.2,1)}
+.nw-toast p{margin:0;flex:1}
+.nw-toast p small{display:block;font-size:13px;color:var(--muted)}
+.nw-toast--critical{background:var(--critical-soft);box-shadow:var(--shadow-overlay),inset 0 0 0 1px var(--critical-line)}
+.nw-toast .nw-btn{min-height:28px;padding:2px 8px;margin:-2px -6px -2px 0}
+@keyframes nw-rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.nw-toast,.nw-dialog[open]{animation:none}}
+
+/* Dialog：確認と短い入力。native の dialog を使う。 */
+.nw-dialog{width:min(480px,calc(100vw - 32px));padding:0;color:var(--ink);background:var(--paper-overlay);border:0;border-radius:var(--radius-lg);box-shadow:var(--shadow-overlay)}
+.nw-dialog::backdrop{background:var(--scrim)}
+.nw-dialog[open]{animation:nw-rise var(--duration-base) cubic-bezier(.2,.7,.2,1)}
+.nw-dialog>form,.nw-dialog>div{display:grid;gap:12px;padding:var(--space-6)}
+.nw-dialog h2{font-size:17px;font-weight:700;line-height:1.55;color:var(--ink-strong)}
+.nw-dialog p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+.nw-dialog .nw-actions{margin-top:8px}
+
+/* Empty：空の状態。左寄せ。絵やアイコンを置かず、次の操作を1つ示す。 */
+.nw-empty{display:grid;gap:8px;justify-items:start;padding:var(--space-6);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.nw-empty h3{font-size:17px;font-weight:700;line-height:1.55;color:var(--ink-strong)}
+.nw-empty p{margin:0;max-width:36em;font-size:14.5px;line-height:1.75;color:var(--muted)}
+.nw-empty .nw-btn{margin-top:8px}
+
+/* ── v0.3 管理画面オプション ───────────────────── */
+/* 注意の札。色は support と同じ値で、線は実線（自作を示す support は破線）。 */
+.nw-tag--warn{color:var(--warn,var(--support));background:var(--warn-soft,var(--support-soft));border-color:var(--warn,var(--support))}
+/* 密な表示。表と一覧が主役の画面で、囲む要素に data-density="dense" を付ける。 */
+[data-density="dense"] .nw-table{font-size:14px;line-height:1.6}
+[data-density="dense"] .nw-table th{padding:8px 12px}
+[data-density="dense"] .nw-table td{padding:8px 12px}
+[data-density="dense"] .nw-btn{min-height:32px;padding:4px 12px;font-size:13px}
+@media (pointer:fine){[data-density="dense"] .nw-input,[data-density="dense"] .nw-select{min-height:32px;padding:4px 10px;font-size:14px}}
+
+/* ---- v0.4：アイコン ---- */
+/* Icon：Phosphor の Regular を inline SVG で置く。色は文字に合わせる。選択中だけ Fill。 */
+.nw-icon{width:20px;height:20px;flex:none;fill:currentColor}
+.nw-icon--xs{width:14px;height:14px}
+.nw-icon--s{width:16px;height:16px}
+.nw-icon--l{width:24px;height:24px}
+.nw-btn--icon{width:40px;padding:0}
+.nw-btn--s.nw-btn--icon{width:32px}
+@media (pointer:coarse){.nw-btn--icon{width:44px}.nw-btn--s.nw-btn--icon{width:40px}}
+
+/* ---- v0.5：絞り込みと縦のタブ ---- */
+/* Filter：検索欄・選択ボタン（chip）・二択の切り替え（seg）・該当件数。 */
+.nw-filter{display:grid;gap:10px}
+.nw-filter-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nw-filter output{margin-left:auto;font-size:13px;color:var(--muted)}
+.nw-chip{font:inherit;font-size:14px;line-height:1.3;min-height:36px;padding:6px 12px;color:var(--ink-soft);background:var(--paper-raised);border:1px solid var(--edge);border-radius:var(--radius-full);cursor:pointer;transition:background-color var(--duration-fast),border-color var(--duration-fast)}
+.nw-chip:hover{background:var(--paper-raised-2);color:var(--ink)}
+.nw-chip small{font-family:var(--font-mono);font-size:12px;color:var(--faint);margin-left:4px}
+.nw-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink-strong);font-weight:700}
+.nw-chip[aria-pressed="true"] small{color:var(--muted);font-weight:400}
+.nw-seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--edge);border-radius:var(--radius-full);background:var(--paper-raised)}
+.nw-seg .nw-chip{border:0;background:transparent;min-height:30px;padding:4px 14px}
+.nw-seg .nw-chip[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+@media (pointer:coarse){.nw-chip{min-height:44px}.nw-seg .nw-chip{min-height:38px}}
+/* Tabs の縦置き：広い画面だけ縦。狭い画面では既定の横並びに戻る。 */
+@media (min-width:721px){
+.nw-tabs--vertical{flex-direction:column;gap:2px;border-bottom:0;border-right:1px solid var(--line);padding-right:8px;overflow:visible}
+.nw-tabs--vertical .nw-tab{text-align:left;white-space:normal;border-bottom:0;margin:0;padding:10px 12px;border-radius:var(--radius-md)}
+.nw-tabs--vertical .nw-tab[aria-selected="true"]{background:var(--accent-soft)}
+}
+
+/* このページだけの組み方 */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+a{color:var(--accent)}
+p{margin:0}
+.top{padding:36px 0 0;display:grid;gap:18px}
+.top h1{font-size:clamp(28px,4.4vw,42px);font-weight:800;line-height:1.22;color:var(--ink-strong)}
+.top .sub{color:var(--ink-soft);margin-top:8px;max-width:50em}
+.draft{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14.5px;line-height:1.7;padding:8px 8px 8px 16px;border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:var(--radius-md)}
+/* 今どこにいるか */
+.flow{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px}
+.flow button{font:inherit;width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:8px 4px;background:none;border:0;border-top:3px solid var(--line-strong);color:var(--muted);cursor:pointer;text-align:left}
+.flow button:disabled{cursor:default}
+.flow i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--edge);font:500 14px/1 var(--font-mono)}
+.flow b{font-size:16px;line-height:1.4;font-weight:700}
+.flow .past{border-color:var(--accent);color:var(--ink)}
+.flow .past i{border-color:var(--accent);color:var(--accent)}
+.flow [aria-current]{border-color:var(--accent);color:var(--ink-strong)}
+.flow [aria-current] i{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.pick>b{font-size:14.5px}
+.pick .nw-seg{flex-wrap:wrap;border-radius:22px}
+body[data-view="try"] .pick,body:not([data-view="pick"]) .know,body:not([data-view="pick"]) .top .sub{display:none}
+body:not([data-view="pick"]) .top h1{font-size:20px}
+body:not([data-view="pick"]) .top{padding-top:20px}
+.how{list-style:none;margin:20px 0 36px;padding:0}
+.how b{display:block;font-size:16px;line-height:1.55;color:var(--ink-strong)}
+.how span{display:block;font-size:14.5px;line-height:1.7;color:var(--muted);margin-top:4px}
+.how q{quotes:none;display:block;font-size:14.5px;line-height:1.6;margin-top:12px;padding:8px 12px;background:var(--paper);border-radius:var(--radius-md);color:var(--ink)}
+.how small{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.how small i{font:500 12.5px/1.6 var(--font-mono);padding:2px 8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--muted)}
+.how small i.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;padding:28px 0 72px}
+h2{font-size:24px;font-weight:700;line-height:1.45;color:var(--ink-strong)}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 28px}
+.set{font:inherit;text-align:left;cursor:pointer;color:inherit;padding:14px 16px;background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-md);display:grid;gap:4px;align-content:start}
+.set:hover{border-color:var(--edge)}
+.set b{font-size:15.5px;line-height:1.5;color:var(--ink-strong)}
+.set span{font-size:13px;line-height:1.6;color:var(--muted)}
+.set em{font-style:normal;font-size:13px;color:var(--accent);margin-top:4px}
+.find{display:grid;gap:12px;margin-top:14px}
+.find .nw-input{max-width:none}
+.axis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line-strong);border-radius:var(--radius-md);overflow:hidden;background:var(--paper-raised)}
+.axis button{font:inherit;font-weight:700;font-size:15.5px;min-height:48px;padding:8px;border:0;background:none;color:var(--muted);cursor:pointer}
+.axis button+button{border-left:1px solid var(--line-strong)}
+.axis [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.stacks{display:grid;gap:10px}
+.stacks>div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;align-items:start}
+.stacks>div>span{font-size:13px;font-weight:700;color:var(--muted);padding-top:9px}
+.stacks>div>div{display:flex;flex-wrap:wrap;gap:8px}
+.group{margin-top:32px}
+.group .lead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.none{margin-top:24px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--paper-raised);font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+.none b{display:block;color:var(--ink-strong)}
+.meta{display:flex!important;flex-wrap:wrap;gap:2px 12px;align-items:center;font-size:13px!important;color:var(--muted)!important;margin-top:4px}
+.meta i{font-style:normal}
+.kind{font-style:normal;font-size:12.5px;line-height:1.5;padding:1px 8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--ink-soft);white-space:nowrap}
+.kind.k0{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.near{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.link{font:500 13px/1.6 var(--font-mono);padding:2px 0;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;overflow-wrap:anywhere;text-align:left}
+.sum{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--paper-raised)}
+.sum li{padding:14px 18px;font-size:13px;line-height:1.6;color:var(--muted)}.sum li+li{border-left:1px solid var(--line)}
+.sum b{display:block;font-size:19px;line-height:1.5;color:var(--ink-strong)}
+.warn{margin-top:16px;padding:14px 16px;border:1px solid var(--critical);background:var(--critical-soft);border-radius:var(--radius-md);display:grid;gap:10px;font-size:15px;line-height:1.7;color:var(--ink)}
+.warn.soft{border-color:var(--line-strong);background:var(--paper-raised)}
+.warn div{display:flex;flex-wrap:wrap;gap:8px}
+.tbl{width:100%;border-collapse:collapse;margin-top:20px;font-size:14.5px;line-height:1.65}
+.tbl th{text-align:left;font-size:13px;color:var(--muted);font-weight:700;padding:8px 12px 8px 0;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+.tbl td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+.tbl td:last-child,.tbl th:last-child{padding-right:0;text-align:right}
+.tbl td b{display:block;font-size:15.5px;color:var(--ink-strong)}
+.tbl td code{font:500 12.5px/1.6 var(--font-mono);color:var(--accent);overflow-wrap:anywhere}
+.tbl .kind{display:inline-block;margin-bottom:2px}
+.tbl small{display:block;font-size:13px;color:var(--muted)}.tbl small span,.tbl td:last-child small,.tbl td.act{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.after{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.group h3{font-size:17px;font-weight:700;color:var(--ink-strong);line-height:1.55}
+.group h3 small{font-size:13px;font-weight:400;color:var(--muted);margin-left:10px}
+.items{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line-strong)}
+.it{position:relative;border-bottom:1px solid var(--line)}
+.it.wide summary{padding-right:190px}
+.it summary{cursor:pointer;list-style:none;padding:13px 124px 13px 22px;position:relative}
+.it summary::-webkit-details-marker{display:none}
+.it summary::before{content:"";position:absolute;left:3px;top:23px;width:7px;height:7px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);transform:rotate(-45deg);transition:transform var(--duration-base)}
+.it details[open]>summary::before{transform:rotate(45deg)}
+.it summary b{font-size:16px;color:var(--ink-strong);line-height:1.6}
+.it summary code{font:500 13px/1.6 var(--font-mono);color:var(--accent);margin-left:10px;overflow-wrap:anywhere}
+.it summary span{display:block;font-size:14.5px;line-height:1.7;color:var(--ink-soft)}
+.it>.act{position:absolute;top:16px;right:0}
+.it .nw-btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.it.off summary b,.it.off summary span{color:var(--muted)}
+.more{padding:2px 0 22px 22px;display:grid;gap:16px;font-size:14.5px;line-height:1.75;color:var(--ink-soft);max-width:42em}
+.more h4{margin:0 0 2px;font-size:13px;font-weight:700;color:var(--muted)}
+.more ul{margin:0;padding-left:1.3em;list-style:disc}
+.ask .nw-btn,.cmd .nw-btn{flex:none}
+.ask{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 10px 10px 14px;background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink)}
+.src{font-size:13px;line-height:1.7;color:var(--muted)}
+.src code{font-family:var(--font-mono);font-size:12.5px}
+.cart{position:sticky;top:16px;background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-raised);padding:20px;display:grid;gap:14px;max-height:calc(100dvh - 32px);overflow:auto}
+.cart h2{font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
+.cart h2 span{font:500 14px var(--font-mono);color:var(--muted)}
+.cart ul{list-style:none;margin:0;padding:0}
+.cart li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.cart li small{display:block;font-size:13px;color:var(--muted)}
+.cart li.no small{color:var(--critical)}
+.cart .w{font-size:13px;line-height:1.7;color:var(--muted)}
+.cart .w b{color:var(--ink-strong)}
+.cart .nw-btn{white-space:normal}
+.nw .nw-btn--icon{padding:0}
+.stack{display:grid;gap:8px}
+.stage{padding:32px 0 56px}
+.stage h2:focus{outline:none}
+.stage .lead{margin-top:8px;font-size:16px;line-height:1.8;color:var(--ink-soft);max-width:46em}
+.got{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
+.got li{font-size:14px;line-height:1.6;padding:4px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-full);background:var(--paper-raised)}
+.opts{display:flex;flex-wrap:wrap;gap:14px 32px;margin:22px 0 0}
+.opts>div{display:grid;gap:6px}.opts>div>span{font-size:13px;font-weight:700;color:var(--muted)}
+.do{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.do>li,.try>li{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-raised);padding:20px;display:grid;gap:14px;align-content:start}
+.do>.full{grid-column:1/-1}
+.do h3{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:700;line-height:1.5;color:var(--ink-strong)}
+.do h3 i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:500 14px/1 var(--font-mono)}
+.do p,.do dd{font-size:15px;line-height:1.75;color:var(--ink-soft)}
+.do .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.code{margin:0;padding:12px 14px;max-height:148px;overflow:auto;font:400 13px/1.75 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius-md)}
+.code.say{font-family:var(--font-sans);font-size:14px}
+.nw .copy{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+.names code{font:500 13.5px/1.6 var(--font-mono);padding:4px 10px;background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius-sm);overflow-wrap:anywhere}
+.keys{margin:0;display:grid;gap:2px}.keys div{display:flex;gap:10px}.keys dt{flex:none;width:5.2em;font-size:15px;line-height:1.75;font-weight:700}.keys dd{margin:0}
+.folds{display:grid;gap:10px;margin-top:20px}
+.folds .code{margin-top:10px}.folds .copy{margin-top:12px}.folds .part+p{margin-top:16px}
+.notes li,.folds li{overflow-wrap:anywhere}.notes code,.folds li code{font-family:var(--font-mono);font-size:.9em;color:var(--accent)}.folds h4{margin:14px 0 0;font-size:15px;color:var(--ink-strong)}
+.folds ul{margin:8px 0 0;padding-left:1.3em;list-style:disc;font-size:15px;line-height:1.75}
+.try{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.try>:only-child{grid-column:1/-1;max-width:560px}
+.try h3{font-size:18px;font-weight:700;line-height:1.5;color:var(--ink-strong)}
+.try h4{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--muted)}
+.try p{font-size:15px;line-height:1.75;color:var(--ink-soft)}
+.try .say{display:grid;gap:12px;padding:14px;border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:4px 16px 16px 16px;font-size:15.5px;line-height:1.7;color:var(--ink-strong)}
+.try .say .nw-btn{justify-self:start}
+.try .hint{font-size:13.5px;color:var(--muted)}
+.try code,.hint code{font-family:var(--font-mono);font-size:.94em;color:var(--accent);overflow-wrap:anywhere}
+.guide{margin:20px 0 0;padding:0;list-style:none;counter-reset:g}
+.guide b{display:block;font-size:16px;line-height:1.55;color:var(--ink-strong)}.guide span{display:block;margin-top:4px;font-size:14.5px;line-height:1.7;color:var(--muted)}
+/* 図解 */
+.art{display:block;width:100%;height:auto;background:var(--paper);border-radius:var(--radius-md);font-family:var(--font-sans)}
+.do .art{max-height:180px}.try .art{max-height:210px}
+.nw .nw-toasts{bottom:92px}
+.more .art{max-width:400px;border:1px solid var(--line)}
+.art text{font-size:12.5px;fill:var(--ink)}.art .s{font-size:11.5px}.art .xl{font-size:20px;font-weight:700}
+.art .b{font-weight:700}.art .m{fill:var(--muted)}.art .a{fill:var(--accent)}.art text.good{fill:var(--positive)}.art text.bad{fill:var(--critical)}.art .inv{fill:var(--on-accent)}
+.art .mono{font-family:var(--font-mono);font-size:12px}
+.a-box{fill:var(--paper-raised);stroke:var(--line-strong);stroke-width:1}
+.a-box.on{fill:var(--accent-soft);stroke:var(--accent)}
+.a-box.bad,.badbox{fill:var(--critical-soft);stroke:var(--critical)}
+.goodbox{fill:color-mix(in srgb,var(--positive) 12%,var(--paper-raised));stroke:var(--positive)}
+.a-bar{fill:var(--line-strong)}.a-bar.acc,.a-acc{fill:var(--accent)}.a-ink{fill:var(--ink-strong)}
+.a-line{fill:none;stroke:var(--edge);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.a-line.thin{stroke:var(--line-strong);stroke-width:1}.a-line.acc{stroke:var(--accent)}.a-line.good{stroke:var(--positive);stroke-width:2.25}.a-line.bad{stroke:var(--critical)}.a-line.wide{stroke-width:3.5}
+.a-cur{fill:var(--ink-strong);stroke:var(--paper-raised)}.a-lens{fill:var(--accent-soft);fill-opacity:.7;stroke:var(--accent);stroke-width:2.5}
+.a-inv{fill:none;stroke:var(--on-accent);stroke-width:2.5}.a-hit{fill:var(--accent);fill-opacity:.16;stroke:var(--accent)}
+.know{border-top:1px solid var(--rule);padding:48px 0 72px}
+.know dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin:20px 0 0}
+.know dt{font-size:16px;font-weight:700;color:var(--ink-strong)}
+.know dd{margin:4px 0 0;font-size:15px;line-height:1.8;color:var(--ink-soft)}
+.know code,.do p code,.folds p code{font-family:var(--font-mono);font-size:.9em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:20px 0 48px;font-size:13px;line-height:1.7;color:var(--muted)}
+/* 左に戻る、右に進む */
+.bar{position:sticky;bottom:0;z-index:6;background:var(--paper-overlay);border-top:1px solid var(--line-strong);box-shadow:var(--shadow-overlay)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.bar .fwd{display:flex;align-items:center;gap:16px;margin-left:auto}
+.bar .fwd b{font-size:15px;line-height:1.4;color:var(--ink-strong)}
+.bar .nw-btn{min-height:44px;white-space:nowrap}
+body[data-view="pick"] .bar{display:none}
+body:not([data-view="pick"]) footer{display:none}
+@media (max-width:960px){
+ .cols{grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:48px}
+ body[data-view="pick"] .bar{display:block}
+ .cart{display:none}.cart h2:focus{outline:none}
+ .cart.open{display:grid;position:fixed;inset:auto 16px 84px;z-index:7;max-height:calc(100dvh - 120px);box-shadow:var(--shadow-overlay)}
+ .cart [data-view=check]{display:none}
+ .sets{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+ .pair{grid-template-columns:minmax(0,1fr)}
+ .stacks>div{grid-template-columns:minmax(0,1fr)}.stacks>div>span{padding-top:4px}
+ .tbl thead{display:none}.tbl,.tbl tbody{display:block}
+ .tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .tbl td{display:block;border:0;padding:0;grid-column:1/-1}.tbl td:first-child{grid-column:1}
+ .tbl td:last-child{grid-column:2;grid-row:1}
+ .tbl td[data-l]::before{content:attr(data-l) "：";font-size:13px;color:var(--muted)}.tbl td[data-l] .kind{margin-right:6px}.tbl td[data-l] small{display:inline}
+ .sum li{padding:10px 12px}.sum b{font-size:16px}
+ .do,.try{grid-template-columns:minmax(0,1fr)}
+ .bar .fwd{display:grid;gap:4px;justify-items:end}.bar .fwd b{font-size:13px}
+ .bar .wrap{align-items:end;padding-top:8px}
+}
+@media (max-width:600px){
+ .wrap{padding:0 16px}.top{padding-top:24px}
+ .flow{gap:0 6px}.flow button{gap:7px;padding:8px 0}.flow b{font-size:12.5px}.flow i{width:22px;height:22px;font-size:12px}.flow button{display:grid;justify-items:start;gap:4px;align-content:start}
+ .do>li,.try>li{padding:16px}.do .row .copy{width:100%;justify-content:center}
+ .pick .nw-seg{display:grid;grid-template-columns:repeat(4,auto);width:100%}.pick .nw-chip{padding:6px 2px;font-size:13px;justify-content:center;letter-spacing:0}
+ .it summary code{display:block;margin-left:0}
+ .it>.act .nw-btn{padding:8px 12px}
+ .it.wide summary{padding-right:22px}.it.wide>.act{position:static;padding:0 0 12px 22px}
+ .know dl{grid-template-columns:minmax(0,1fr)}
+ .more{padding-left:0}
+ .ask{align-items:flex-start}
+}
+@media (max-width:960px),(pointer:coarse){.nw .nw-chip,.nw .nw-btn{min-height:44px}.nw .nw-btn--icon{min-width:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="nw" data-view="pick">
+<div class="wrap">
+<header class="top">
+ <div>
+  <h1>Skillの買い物かご</h1>
+  <p class="sub">Skillは、AIに仕事の進め方を教える手順書です。やりたいことか、使っている言語から選び、まとめて入れられます。</p>
+ </div>
+ <div class="draft" id="draft" hidden></div>
+</header>
+<nav aria-label="進み具合"><ol class="flow" id="flow"></ol></nav>
+<div class="pick"><b id="toolL">使うツール</b><div class="nw-seg" role="group" aria-labelledby="toolL" id="tools"></div></div>
+<main>
+ <div class="cols" id="pick">
+  <section>
+   <h2 tabindex="-1">迷ったら、セットで入れる</h2>
+   <div class="sets" id="sets"></div>
+   <h2>1つずつ選ぶ</h2>
+   <div class="find">
+    <input class="nw-input" id="q" type="search" placeholder="言葉で探す（例：バグ、Java、議事録）" aria-label="Skillを探す" autocomplete="off">
+    <div class="axis" id="axis" role="group" aria-label="探し方"></div>
+    <div id="cats"></div>
+   </div>
+   <div id="list"></div>
+  </section>
+  <aside class="cart" id="cart" aria-label="かごの中身"></aside>
+ </div>
+ <section class="stage" id="go" hidden></section>
+</main>
+<section class="know">
+ <h2>Skillが動く仕組み</h2>
+ <ol class="how nw-grid" data-cols="3">
+  <li><b>いつもの言葉で頼む</b><span>特別な書き方は要りません。</span><q>CSVがたまに空になる。原因を調べて</q></li>
+  <li><b>AIが、合う手順書を選ぶ</b><span>入っているSkillの短い説明を見比べます。</span><small><i>grilling</i><i class="on">diagnosing-bugs</i><i>tdd</i></small></li>
+  <li><b>手順どおりに進める</b><span>選んだ手順書だけを開いて読みます。</span><q>再現 → 絞り込み → 修正 → 確認</q></li>
+ </ol>
+ <h2>入れる前に知っておくこと</h2>
+ <dl id="know"></dl>
+</section>
+<footer id="foot"></footer>
+</div>
+<nav class="bar" id="bar" aria-label="前後の画面へ"></nav>
+<div class="nw-toasts" role="status" aria-live="polite" id="toasts"></div>
+<script>
+{
+// かごの中身と使うツールから、導入・確認・削除の手順を作る。DOMには触らない。
+const SKILLS_CLI = 'npx -y skills@1.12.2';
+const MARKET = 'agent-toolkit';
+const real = k => k.skill || k.id; // SKILL.md の name。idと違うのは一部だけ
+const treeUrl = s => `https://github.com/${s.repo}/tree/${s.sha}/${s.path}`;
+
+// 必要なSkillを足し、使うツールで入らないものを分ける
+function resolve(ids, tool, byId) {
+  const all = [...ids], added = [];
+  for (const id of all) for (const r of byId[id].req || []) if (!all.includes(r)) { all.push(r); added.push(r); }
+  const ok = all.filter(id => byId[id].tools.includes(tool));
+  return { ok: [...ok.filter(id => added.includes(id)), ...ok.filter(id => !added.includes(id))], added, no: all.filter(id => !byId[id].tools.includes(tool)) };
+}
+
+// 同時に入れると役目がぶつかる組
+function clashes(ids, byId) {
+  return ids.flatMap((a, i) => ids.slice(i + 1).filter(b => (byId[a].clash || []).includes(b)).map(b => [a, b]));
+}
+
+// 公開後の Claude Code：マーケットプレイスを1回登録し、選んだ分を入れる
+function claudeMarket(list, scope, cfg) {
+  const s = scope === 'project' ? ' --scope project' : '';
+  return {
+    before: [], // 名前にマーケットプレイス名が付くので、自作のSkillとは重ならない
+    install: [`claude plugin marketplace add "https://github.com/${cfg.repo}.git#${cfg.tag}"${s}`,
+      ...list.map(k => `claude plugin install ${k.id}@${MARKET}${s}`)],
+    check: ['claude plugin list'],
+    remove: list.map(k => `claude plugin uninstall ${k.id}@${MARKET}${s}`),
+    forget: [`claude plugin marketplace remove ${MARKET}${s}`] // 残っているSkillも一緒に消える
+  };
+}
+
+// skills CLI：配布元の固定コミットから直接入れる（Codex、公開前の Claude Code）。同じ版の分は1回で入れる
+function skillsCli(list, scope, agent) {
+  const g = scope === 'project' ? '-p' : '-g', groups = new Map();
+  for (const k of list) { const u = `https://github.com/${k.repo}/tree/${k.sha}`; groups.set(u, [...(groups.get(u) || []), real(k)]); }
+  return {
+    // addは同じ名前のSkillを確認なしで置き換える。-a を付けると、ほかのツールの分が一覧に出ない
+    before: [`${SKILLS_CLI} list ${g}`],
+    install: [...groups].map(([u, names]) => `${SKILLS_CLI} add "${u}" -s ${names.join(' ')} -a ${agent} ${g} -y --no-telemetry`),
+    check: [`${SKILLS_CLI} list ${g} -a ${agent}`],
+    remove: [`${SKILLS_CLI} remove ${list.map(real).join(' ')} ${g} -a ${agent} -y --no-telemetry`]
+  };
+}
+
+// ほかのSkillも使う下調べ用のSkillは、まとめて消さない
+function splitRemoval(list, byId) {
+  const shared = new Set(Object.values(byId).flatMap(k => k.req || []));
+  return { own: list.filter(k => !shared.has(k.id)), shared: list.filter(k => shared.has(k.id)) };
+}
+
+// 1回の貼り付けで終わらせる。改行だと、先に動いたnpxが残りの行を読み込んで消すことがあるので、; でつなぐ
+const oneLine = cmds => cmds.join('; ');
+
+// チャット用：配布元の固定コミットから、1件ずつZIPを作る
+function zips(list) {
+  const repos = [...new Set(list.map(k => k.repo))], dir = r => 'src-' + r.replace('/', '-').toLowerCase();
+  return ['mkdir skill-zips', 'cd skill-zips',
+    ...repos.map(r => `git clone --quiet --filter=blob:none --no-checkout https://github.com/${r}.git ${dir(r)}`),
+    ...list.map(k => `git -C ${dir(k.repo)} archive --format=zip --prefix=${real(k)}/ -o ../${real(k)}.zip ${k.sha}:${k.path}`)];
+}
+
+function invoke(k, tool, way) {
+  if (tool === 'codex') return '$' + real(k);
+  if (tool === 'claude-code') return way === 'now' ? '/' + real(k) : `/${k.id}:${real(k)}`;
+  return '';
+}
+
+function handoff(lines, list, before = []) { // AIに渡す文
+  const first = before.length ? `最初に、次の1行で今あるSkillの一覧を出してください。上と同じ名前があれば、今のSkillが消えて置き換わることを私に伝え、何も入れずに止まってください。\n\n${before.join('\n')}\n\n同じ名前がなければ、` : '';
+  return `次のSkillを入れてください。\n${list.map(k => `・${before.length ? real(k) : k.id}（${k.repo}、コミット ${k.sha.slice(0, 12)}）`).join('\n')}\n\n${first}実行する前に、入れる対象、取得元、必要な権限を一覧で見せて、私の返事を待ってください。下のコマンド以外は実行しないでください。\n\n${lines.join('\n')}`;
+}
+
+if (typeof module !== 'undefined') module.exports = { resolve, clashes, claudeMarket, skillsCli, splitRemoval, oneLine, zips, invoke, handoff, treeUrl };
+
+// 図解。各Skillを使うと何が返ってくるかを 320×168 の絵で見せる。色は .art の指定に従う
+const A = (() => {
+  const x = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const box = (X, Y, w, h, c = '', r = 8) => `<rect class="a-box ${c}" x="${X}" y="${Y}" width="${w}" height="${h}" rx="${r}"/>`;
+  const bar = (X, Y, w, c = '') => `<rect class="a-bar ${c}" x="${X}" y="${Y}" width="${w}" height="6" rx="3"/>`;
+  const t = (X, Y, s, c = '') => `<text class="${c}" x="${X}" y="${Y}">${x(s)}</text>`;
+  const mid = (X, Y, s, c = '') => `<text class="${c}" x="${X}" y="${Y}" text-anchor="middle">${x(s)}</text>`;
+  const go = (x1, y1, x2, y2, c = '') => {
+    const a = Math.atan2(y2 - y1, x2 - x1), p = d => `${(x2 - 6 * Math.cos(a + d)).toFixed(1)} ${(y2 - 6 * Math.sin(a + d)).toFixed(1)}`;
+    return `<path class="a-line ${c}" d="M${x1} ${y1}L${x2} ${y2}M${p(.6)}L${x2} ${y2}L${p(-.6)}"/>`;
+  };
+  const ln = (d, c = '') => `<path class="a-line ${c}" d="${d}"/>`;
+  const ok = (X, Y) => ln(`M${X} ${Y}l3.5 3.5 7-8`, 'good');
+  const ng = (X, Y) => ln(`M${X} ${Y - 4}l8 8m0-8l-8 8`, 'bad');
+  const dot = (X, Y, r, c = '') => `<circle class="a-box ${c}" cx="${X}" cy="${Y}" r="${r}"/>`;
+  const no = (X, Y, n) => dot(X, Y, 9, 'on') + mid(X, Y + 4, n, 'a s b');
+  const win = (X, Y, w, h) => box(X, Y, w, h) + ln(`M${X} ${Y + 18}h${w}`, 'thin') + [8, 17, 26].map(d => `<circle class="a-bar" cx="${X + d}" cy="${Y + 9}" r="2.6"/>`).join('');
+  const pill = (X, Y, w, s, c = 'on') => box(X, Y, w, 20, c, 10) + mid(X + w / 2, Y + 14, s, 's ' + (c === 'on' ? 'a' : c));
+  const svg = (label, body, h = 168) => `<svg class="art" viewBox="0 0 320 ${h}" role="img" aria-label="${x(label)}">${body}</svg>`;
+
+  const S = {
+    grilling: ['番号つきの質問に、おすすめの答えが付いて届く', box(20, 14, 280, 140) + no(40, 38, 1) + t(56, 42, '退会後、データは残す？', 'b') + pill(56, 52, 168, 'おすすめ：30日後に消す') + ln('M34 84h252', 'thin') + no(40, 106, 2) + t(56, 110, '本人確認はどうする？', 'b') + pill(56, 120, 190, 'おすすめ：パスワード再入力')],
+    teach: ['短い教材を1段ずつのぼる', box(24, 112, 84, 42) + box(118, 78, 84, 76) + box(212, 44, 84, 110, 'on') + mid(66, 137, '触ってみる') + mid(160, 120, '仕組みを知る') + mid(254, 104, '自分で作る', 'b') + go(76, 98, 112, 72, 'acc') + go(170, 64, 206, 38, 'acc') + ln('M254 44V14l22 8-22 8', 'acc')],
+    'show-me': ['処理の流れが図になる', box(16, 40, 78, 40) + box(121, 40, 78, 40, 'on') + box(226, 40, 78, 40) + mid(55, 65, 'ID入力') + mid(160, 65, '照合', 'b') + mid(265, 65, 'ログイン') + go(96, 60, 117, 60) + go(201, 60, 222, 60) + t(203, 34, '合う', 's good') + ln('M160 80v42H55', 'bad') + go(55, 122, 55, 84, 'bad') + t(170, 118, '違う：やり直し', 's bad')],
+    'diagnosing-bugs': ['候補を消していき、原因を1つに絞る', box(20, 14, 120, 140) + mid(80, 36, '失敗を再現', 'b') + bar(38, 52, 84) + bar(38, 66, 60) + pill(38, 116, 84, '毎回起きる', 'bad') + go(144, 84, 164, 84, 'acc') + box(170, 14, 130, 38) + t(184, 38, '読み込み', 'm') + ok(272, 33) + box(170, 65, 130, 38) + t(184, 89, '変換', 'm') + ok(272, 84) + box(170, 116, 130, 38, 'badbox') + t(184, 140, '書き出し：原因', 'b')],
+    tdd: ['失敗するテスト、通す実装、整理を繰り返す', dot(62, 78, 38, 'badbox') + dot(160, 78, 38, 'goodbox') + dot(258, 78, 38, 'on') + mid(62, 75, '先にテスト', 's b') + mid(62, 91, '失敗', 's bad') + mid(160, 75, '最小の実装', 's b') + mid(160, 91, '成功', 's good') + mid(258, 75, '整える', 's b') + mid(258, 91, '成功のまま', 's a') + go(102, 78, 118, 78) + go(200, 78, 216, 78) + ln('M258 120v22H62') + go(62, 142, 62, 120)],
+    'webapp-testing': ['AIがブラウザを開き、押して確かめる', win(18, 16, 164, 136) + bar(34, 48, 80) + box(34, 64, 132, 22, '', 5) + bar(42, 72, 54) + box(34, 100, 76, 26, 'on', 6) + mid(72, 117, '送信', 's a b') + `<path class="a-cur" d="M98 112l15 7-6 2.5-2.5 6z"/>` + box(196, 16, 106, 136) + t(208, 42, '表示') + ok(276, 38) + t(208, 74, '入力') + ok(276, 70) + t(208, 106, '送信') + ng(278, 102) + t(208, 134, '画面の写真つき', 's m')],
+    'security-review': ['危ない行に、理由と直し方が付く', win(18, 14, 284, 140) + bar(34, 46, 120) + bar(34, 60, 170) + box(28, 74, 264, 24, 'badbox', 5) + t(36, 90, 'WHERE id = " + input', 'mono') + bar(34, 108, 90) + pill(34, 124, 56, '重大', 'bad') + t(98, 138, '入力がそのままSQLに入る', 's b')],
+    'git-guardrails': ['危険なgit操作を、実行の前に止める', box(18, 48, 118, 68) + t(30, 74, 'git push', 'mono') + t(30, 94, '--force', 'mono') + go(140, 82, 166, 82) + ln('M180 34v96M196 34v96', 'bad wide') + ln('M172 62h32M172 102h32', 'bad') + box(218, 48, 84, 68, 'badbox') + mid(260, 78, '止めた', 'b') + mid(260, 96, '実行なし', 's bad')],
+    'frontend-design': ['題材に合う配色と配置になる', win(16, 26, 118, 118) + bar(48, 62, 54) + bar(38, 76, 74) + box(54, 94, 42, 14, '', 7) + mid(75, 162, 'よくある形', 's m') + go(140, 84, 164, 84, 'acc') + win(172, 14, 132, 132) + `<rect class="a-acc" x="172.5" y="32.5" width="131" height="54"/>` + t(182, 56, 'まちの', 'inv b') + t(182, 76, '自転車屋', 'inv b') + `<circle class="a-inv" cx="266" cy="66" r="10"/><circle class="a-inv" cx="288" cy="66" r="10"/>` + bar(182, 98, 62) + bar(182, 112, 44) + box(258, 98, 36, 34, 'on', 4) + mid(238, 162, '題材から決めた形', 's a')],
+    'vercel-react-best-practices': ['順番待ちの通信を、同時に進める形へ直す', t(20, 34, '前', 'b') + box(50, 20, 72, 20, '', 5) + box(124, 20, 72, 20, '', 5) + box(198, 20, 72, 20, '', 5) + mid(86, 34, '通信1', 's') + mid(160, 34, '通信2', 's') + mid(234, 34, '通信3', 's') + ln('M274 14v34', 'bad') + t(250, 62, '表示', 's bad') + ln('M20 76h280', 'thin') + t(20, 122, '後', 'b') + [88, 111, 134].map((y, i) => box(50, y, 72, 20, 'on', 5) + mid(86, y + 14, '通信' + (i + 1), 's')).join('') + ln('M128 84v74', 'good') + t(136, 126, '表示', 's good b')],
+    'wp-project-triage': ['作業の前に、サイトの構成が一覧になる', box(20, 28, 92, 112) + mid(66, 52, 'フォルダ', 'b') + bar(34, 66, 64) + bar(42, 80, 48) + bar(42, 94, 56) + bar(34, 108, 40) + go(118, 84, 142, 84, 'acc') + box(150, 14, 152, 140, 'on') + t(164, 42, '種類', 's m') + t(214, 42, 'プラグイン', 'b') + t(164, 78, '道具', 's m') + t(214, 78, 'Composer', 'b') + t(164, 114, 'テスト', 's m') + t(214, 114, 'なし', 'b') + t(164, 140, 'この前提で作業する', 's a')],
+    'wp-plugin-development': ['管理画面の設定が、サイトに出る', win(16, 22, 134, 122) + t(28, 60, 'お知らせ', 'b') + box(28, 68, 110, 24, '', 5) + t(36, 84, '年末の休み', 's') + box(28, 104, 50, 24, 'on', 6) + mid(53, 120, '保存', 's a b') + go(156, 82, 180, 82, 'acc') + win(186, 22, 118, 122) + box(194, 48, 102, 26, 'on', 5) + mid(245, 65, '年末の休み', 's b') + bar(196, 88, 80) + bar(196, 102, 94) + bar(196, 116, 60) + mid(83, 160, '管理画面', 's m') + mid(245, 160, 'サイト', 's m')],
+    'wp-block-themes': ['theme.json を直すと、全体の見た目がそろう', box(16, 24, 110, 120) + mid(71, 46, 'theme.json', 'mono') + ['a-acc', 'a-ink', 'a-bar'].map((c, i) => `<circle class="${c}" cx="${44 + i * 27}" cy="70" r="9"/>`).join('') + t(36, 108, '大', 'xl') + t(66, 108, '中', 'b') + t(90, 108, '小', 's') + bar(36, 124, 70) + go(132, 84, 156, 84, 'acc') + win(164, 14, 140, 140) + `<rect class="a-acc" x="176" y="42" width="116" height="26" rx="4"/>` + [176, 236].map(X => box(X, 78, 56, 44, '', 5) + `<rect class="a-acc" x="${X + 8}" y="104" width="26" height="9" rx="4"/>` + bar(X + 8, 88, 38)).join('') + bar(176, 134, 116)],
+    'wp-wpcli-and-ops': ['試し実行で変わる箇所を見てから、本番を動かす', win(16, 18, 180, 132) + t(28, 58, 'stg.example.com', 'mono') + go(48, 66, 48, 84, 'acc') + t(28, 102, 'www.example.com', 'mono') + pill(28, 116, 84, '試し実行') + box(212, 18, 92, 58, 'goodbox') + mid(258, 43, '変わる場所', 's') + mid(258, 61, '先に確かめる', 's b') + go(258, 80, 258, 98) + box(212, 102, 92, 48) + mid(258, 131, '本番で実行', 's b')],
+    'csharp-refactoring': ['結果を変えずに、長い処理を小さく分ける', box(20, 20, 104, 98) + t(32, 42, 'Process()', 'mono') + [54, 66, 78, 90, 102].map((y, i) => bar(32, y, [78, 62, 74, 50, 68][i])).join('') + go(132, 68, 160, 68, 'acc') + [20, 56, 92].map((y, i) => box(170, y, 130, 26, 'on', 6) + t(182, y + 17, ['Read()', 'Check()', 'Save()'][i], 'mono')).join('') + box(92, 130, 136, 26, 'goodbox', 13) + mid(160, 147, 'テストの結果は同じ', 's good b')],
+    'optimizing-ef-core-queries': ['何度も出ていた問い合わせが、1回になる', (() => {
+      const db = (X, Y) => `<path class="a-box" d="M${X} ${Y + 6}v44c0 8 40 8 40 0v-44"/><ellipse class="a-box" cx="${X + 20}" cy="${Y + 6}" rx="20" ry="6"/>`;
+      return box(14, 46, 40, 56) + mid(34, 78, '画面', 's') + [50, 62, 74, 86, 98].map(y => go(58, y, 88, y, 'bad')).join('') + db(94, 46) + mid(74, 130, '件数の分だけ', 's bad') + ln('M160 20v128', 'thin') + box(184, 46, 40, 56) + mid(204, 78, '画面', 's') + go(228, 74, 258, 74, 'good wide') + db(264, 46) + mid(244, 130, '1回だけ', 's good b');
+    })()],
+    'supabase-postgres-best-practices': ['索引で、読む行を目的の行だけに減らす', box(18, 30, 84, 108, 'on') + mid(60, 50, '索引', 'b') + ['青木', '佐藤', '田中'].map((n, i) => t(34, 76 + i * 24, n)).join('') + go(78, 96, 142, 72, 'acc') + box(148, 18, 154, 132) + [18, 40, 62, 84, 106, 128].map((y, i) => (i ? ln(`M148 ${y}h154`, 'thin') : '') + (i === 2 ? '' : bar(160, y + 8, 40) + bar(214, y + 8, 70))).join('') + `<rect class="a-hit" x="149" y="62.5" width="152" height="21"/>` + t(160, 77, '佐藤', 's b') + bar(214, 70, 70, 'acc') + t(18, 158, '全部の行を読まない', 's m')],
+    pr: ['変更の絵、確かめた証拠、戻し方が1枚にまとまる', box(20, 12, 280, 144) + t(36, 36, '何が変わるか', 'b') + box(36, 46, 88, 46) + box(158, 46, 88, 46, 'on') + bar(48, 60, 50) + bar(48, 74, 36) + bar(170, 60, 60, 'acc') + bar(170, 74, 44, 'acc') + go(130, 69, 152, 69) + t(256, 73, '前と後', 's m') + ok(38, 113) + t(56, 116, '確かめたこと', 's') + ok(38, 137) + t(56, 140, '戻し方', 's') + bar(134, 109, 110) + bar(134, 133, 80)],
+    'natural-japanese': ['まわりくどい言い回しが、短くなる', box(18, 18, 284, 54) + t(32, 50, '活用することが可能となっています', 'm') + ln('M30 46h196', 'bad') + go(160, 78, 160, 94, 'acc') + box(18, 100, 284, 50, 'on') + t(32, 130, '使えます', 'xl')],
+  };
+
+  // 入れ方の図
+  const key = (X, Y, w, s) => box(X, Y, w, 28, '', 6) + mid(X + w / 2, Y + 19, s, 's b');
+  const F = {
+    paste: () => svg('ターミナルに貼り付けてEnterキーを押す', win(20, 14, 280, 84) + t(34, 54, '$', 'mono a') + bar(48, 47, 220, 'acc') + bar(34, 63, 234, 'acc') + bar(34, 79, 130, 'acc') + key(74, 112, 64, '貼り付け') + go(146, 126, 168, 126, 'acc') + key(176, 112, 70, 'Enter')),
+    done: names => svg('選んだ名前が並べば完了', win(20, 14, 280, 140) + names.slice(0, names.length > 4 ? 3 : 4).map((n, i) => ok(36, 52 + i * 24) + t(56, 56 + i * 24, n, 'mono')).join('') + (names.length > 4 ? t(56, 128, `ほか${names.length - 3}件`, 'm') : '')),
+    ask: () => svg('会話に貼り付けて送る', box(20, 20, 280, 128, '', 12) + bar(38, 42, 230, 'acc') + bar(38, 58, 200, 'acc') + bar(38, 74, 130, 'acc') + dot(272, 122, 14, 'on') + ln('M272 129v-14m-6 6l6-6 6 6', 'acc')),
+    reply: () => svg('AIが見せた一覧を確かめて、進めてと返す', box(20, 14, 206, 82, '', 12) + t(36, 38, '入れるもの', 's m') + bar(36, 48, 120) + bar(36, 62, 96) + t(36, 86, '進めてよいですか？', 's b') + box(196, 112, 104, 36, 'on', 12) + mid(248, 135, '進めて', 'b')),
+    menu: path => svg(path.join('、') + 'の順に開く', path.map((s, i) => box(24 + i * 22, 14 + i * 48, 228, 38, i === path.length - 1 ? 'on' : '') + t(40 + i * 22, 38 + i * 48, s, 'b')).join('')),
+    list: names => svg('一覧から名前を探して追加する', box(20, 14, 280, 140) + names.slice(0, 3).map((n, i) => t(36, 48 + i * 42, n, 'mono') + pill(228, 34 + i * 42, 56, '追加')).join(''))
+  };
+  // 型と文字だけで描く図。shelf.json の art を渡す。新しいSkillは、ここに手を入れずに足せる
+  const wide = s => [...String(s)].reduce((n, c) => n + (c.charCodeAt(0) < 128 ? .58 : 1), 0);
+  const fit = (X, Y, s, w, c = '', center) => { // 枠からはみ出す分だけ文字を小さくする
+    const size = Math.min(12.5, w / wide(s));
+    return `<text class="${c}" x="${X}" y="${Y}" style="font-size:${size.toFixed(1)}px"${center ? ' text-anchor="middle"' : ''}>${x(s)}</text>`;
+  };
+  const column = (X, title, rows, good) => box(X, 14, 136, 140, good ? 'on' : '') + mid(X + 68, 38, title, good ? 'a b' : 'm') + rows.slice(0, 3).map((r, i) => {
+    const Y = 70 + i * 28;
+    return (good ? ok : ng)(X + 14, Y - 4) + fit(X + 32, Y, r, 96, good ? 'b' : '');
+  }).join('');
+  const at = (X, Y) => `<circle class="a-acc" cx="${X + 5}" cy="${Y}" r="4"/>`, MARK = { ok, ng, at };
+  const KIND = {
+    turn: a => ['前と後：' + a.before.join('、') + ' から ' + a.after.join('、'), column(12, '前', a.before) + go(152, 84, 170, 84, 'acc') + column(172, '後', a.after, true)],
+    list: a => ['結果の一覧：' + a.rows.map(r => r[1]).join('、'), box(24, 14, 272, 140) + a.rows.slice(0, 3).map(([mark, s], i) => {
+      const Y = 46 + i * 42;
+      return (MARK[mark] || at)(44, Y - 4) + fit(70, Y, s, 206, mark === 'ng' ? 'b' : '') + (i ? ln(`M40 ${Y - 26}h240`, 'thin') : '');
+    }).join('')],
+    flow: a => ['進み方：' + a.steps.join('、'), a.steps.slice(0, 3).map((s, i) => {
+      const X = 12 + i * 102, last = i === a.steps.length - 1;
+      return box(X, 52, 92, 74, last ? 'on' : '') + no(X + 46, 52, i + 1) + fit(X + 46, 94, s, 80, last ? 'b' : '', true) + (i ? go(X - 9, 89, X - 1, 89, 'acc') : '');
+    }).join('')],
+    file: a => ['できるファイル：' + a.name, `<path class="a-box" d="M64 12h162l30 30v106a8 8 0 0 1-8 8H72a8 8 0 0 1-8-8z"/>` + ln('M226 12v30h30', 'thin') + fit(80, 36, a.name, 138, 'b') + a.rows.slice(0, 3).map((r, i) => fit(94, 72 + i * 30, r, 146) + `<circle class="a-acc" cx="83" cy="${68 + i * 30}" r="3"/>`).join('')],
+    talk: a => ['やり取り：' + a.ask, box(110, 12, 196, 36, 'on') + fit(122, 35, a.ask, 172, 'b') + box(14, 62, 214, 94) + a.ans.slice(0, 3).map((r, i) => fit(28, 86 + i * 26, r, 186)).join('')]
+  };
+  const parts = k => S[k.id] || (k.art && KIND[k.art.kind] ? KIND[k.art.kind](k.art) : null);
+
+  return { skill: k => { const p = parts(k); return p ? svg(p[0], p[1]) : ''; }, has: k => !!parts(k), ...F };
+})();
+if (typeof module !== 'undefined') module.exports = A;
+
+const D={"config":{"tag":"v0.1.0","published":true,"counted":"2026-12-25"},"items":[{"id":"grilling","code":"gr","cat":"think","title":"着手前の質問攻め","sum":"計画の穴を、AIから質問して見つける","ask":"会員登録フォームに退会機能を足したい。grillして","effect":"決めることが番号つきの質問で届き、それぞれにAIのおすすめの答えが付きます。「はい」で進めても、直しても構いません。","care":["英語で返るときは「日本語で」と添える","全部「はい」で済ませると、AIの想像で仕様が決まる。迷った問いは、仕様を知る人に聞く"],"needs":[],"touch":"読むだけ","start":"auto","tokens":43,"use":"仕様があいまいなまま実装を頼まれたとき。自分の設計に自信がないとき","diff":"自分が答えて計画を固めるSkillです。答えを知っているのが別の人なら、to-questionnaireで質問票を作ります。","vs":["to-questionnaire"],"repo":"mattpocock/skills","path":"skills/productivity/grilling","sha":"72188b29f453b07d5759c56e303e1542cb1cea92","license":"MIT","checked":"2026-12-25","tools":["chatgpt","claude-chat","claude-code","codex"],"stars":357274,"updated":"2026-12-04","by":{"kind":"有名開発者","name":"Matt Pocock","note":"TypeScript講座Total TypeScriptの作者"},"notes":[]},{"id":"teach","code":"te","cat":"think","title":"自分専用の先生","sum":"知らない技術を、短い教材で少しずつ学ぶ","ask":"Dockerのボリュームを、自分の案件のcompose.ymlが読める所まで教えて","effect":"学ぶ目的を聞かれたあと、1回分の教材がHTMLでできます。小さな問題と出典が付き、次の日に続きから始められます。","care":["教材を今いるフォルダに書き出す。案件ではなく、学習用の空のフォルダで使う"],"needs":[],"touch":"ファイルを作る","start":"manual","tokens":18,"use":"案件で初めて使う技術を、一から理解したいとき。用語だけ知っているとき","diff":"show-meは目の前の話を1枚の図にします。何回かに分けて学ぶなら、こちらを使います。","vs":["show-me"],"repo":"mattpocock/skills","path":"skills/productivity/teach","sha":"688f28b1fffc493a91d0d92f4a41ec1a8a853194","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":357274,"updated":"2026-12-14","by":{"kind":"有名開発者","name":"Matt Pocock","note":"TypeScript講座Total TypeScriptの作者"},"notes":[]},{"id":"show-me","code":"sh","cat":"think","title":"図で見せて","sum":"話している内容を、図や短い略図に直す","ask":"このログイン処理の流れを図にして","effect":"呼び出しの順番、画面の部品、変更の前後などから、合う形の図が1つか2つ返ります。込み入った内容はHTMLになります。","care":["図はAIの理解をまとめたもの。大事な所は、元のファイルも開いて確かめる"],"needs":[],"touch":"ファイルを作ることがある","start":"manual","tokens":35,"use":"説明を読んでも、処理の流れがつかめないとき。変更の前と後を見比べたいとき","diff":"その場で見るための図です。配るスライドならpptx、技術を順に学ぶならteachを選びます。","vs":["pptx","teach"],"repo":"humanlayer/skills","path":"plugins/show-me/skills/show-me","sha":"4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":6177,"updated":"2026-09-13","by":{"kind":"専門企業","name":"HumanLayer","note":"AI開発ツールの会社"},"notes":[]},{"id":"diagnosing-bugs","code":"db","cat":"fix","title":"バグの原因さがし","sum":"再現する手段を先に作り、原因を絞り込む","ask":"CSVの書き出しで、たまに空のファイルになる。diagnoseして","effect":"「バグが出ると失敗する」確認手段を先に作り、原因の候補を順に試します。直ったことも同じ手段で確かめます。","care":["再現のためにサーバーやテストを動かす。本番ではなく手元の環境で使う","ログを貼るときは、パスワードや個人情報を消してから渡す"],"needs":[],"touch":"コマンドを実行","start":"auto","tokens":47,"use":"直してもらっても同じバグが戻るとき。たまにしか起きない不具合を追うとき","diff":"tddは新しく作るときの手順。こちらは、もう起きている不具合の原因を探すときに使います。","vs":["tdd"],"repo":"mattpocock/skills","path":"skills/engineering/diagnosing-bugs","sha":"688f28b1fffc493a91d0d92f4a41ec1a8a853194","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":357274,"updated":"2026-10-07","by":{"kind":"有名開発者","name":"Matt Pocock","note":"TypeScript講座Total TypeScriptの作者"},"notes":[]},{"id":"tdd","code":"td","cat":"fix","title":"テストから書く","sum":"失敗するテストを1つ書き、通す分だけ実装する","ask":"送料の計算をtddで作って。5,000円以上は無料、離島は別料金","effect":"どこをテストするかを先に相談し、決まった所から「失敗するテスト → 最小の実装」を1つずつ繰り返します。","care":["テストを動かす準備が案件に無いと始められない。先に確かめる"],"needs":["案件のテスト環境"],"touch":"コードを書く","start":"auto","tokens":39,"use":"計算や条件分岐の多い処理を作るとき。直したバグが戻らないようにしたいとき","diff":"言語を問わない進め方です。書き方はjava-junitなど言語別のSkillが補うので、一緒に使えます。","vs":["java-junit"],"repo":"mattpocock/skills","path":"skills/engineering/tdd","sha":"688f28b1fffc493a91d0d92f4a41ec1a8a853194","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":357274,"updated":"2026-12-11","by":{"kind":"有名開発者","name":"Matt Pocock","note":"TypeScript講座Total TypeScriptの作者"},"notes":[]},{"id":"pr","code":"pr","cat":"fix","title":"伝わるPRの説明文","sum":"変更の図、前後の証拠、戻しやすさを1枚にまとめる","ask":"この変更のPR本文を書いて。日本語で","effect":"変わった所の略図、直す前と後の証拠、取り消せる変更かどうかがそろった本文になります。","care":["案件に決まった書式があれば、そちらを優先するよう伝える"],"needs":[],"touch":"コマンドを実行","start":"auto","tokens":8,"use":"プルリクエストを出すとき。変更の理由が伝わらないと言われたとき","diff":"PRの本文だけを書きます。出す前にテストの結果を確かめるなら、verification-before-completionも使います。","vs":["verification-before-completion"],"repo":"mattpocock/skills","path":"skills/engineering/pr","sha":"688f28b1fffc493a91d0d92f4a41ec1a8a853194","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":357274,"updated":"2026-09-24","by":{"kind":"有名開発者","name":"Matt Pocock","note":"TypeScript講座Total TypeScriptの作者"},"notes":[]},{"id":"webapp-testing","code":"wt","cat":"check","title":"ブラウザで動作確認","sum":"手元のWebアプリを開き、押して、画面を撮る","ask":"localhost:3000 の問い合わせフォームを開いて、未入力で送信したときの画面を撮って","effect":"AIがPlaywrightの短いスクリプトを書いて動かし、画面の写真とコンソールの内容を見せます。","care":["実際にボタンを押す。メール送信や決済につながる画面は、試験用の環境で使う"],"needs":["Python","Playwright"],"touch":"コマンドを実行","start":"auto","tokens":59,"use":"フォームや画面遷移を直したあと。コンソールのエラーを集めたいとき","diff":"画面を実際に押して、動きを確かめます。読み上げやキーボード操作の点検なら、accessibilityを選びます。","vs":["accessibility"],"repo":"anthropics/skills","path":"skills/webapp-testing","sha":"2c5958ecac7cee2b583967a2c4981d0f4a75c579","license":"Apache-2.0","checked":"2026-12-25","tools":["claude-code","codex"],"stars":212141,"updated":"2026-04-20","by":{"kind":"大手IT","name":"Anthropic","note":"Claudeの開発元"},"notes":["`with_server.py` は、渡された起動コマンドをシェル経由で実行します。自分の案件の開発サーバーだけに使います。"]},{"id":"security-review","code":"sr","cat":"check","title":"危ないコードの点検","sum":"外から悪用できる書き方を探す","ask":"今回の変更だけをsecurity-reviewして","effect":"入力がどこから来るかをたどり、悪用できると確かめた箇所だけを、深刻さと直し方を付けて報告します。","care":["指摘が0件でも、安全の証明にはならない。公開前の診断や人のレビューは別に行う","見つけたパスワードや鍵が、そのまま画面に出ることがある。結果を人に見せる前に消す"],"needs":[],"touch":"読むだけ","start":"auto","tokens":86,"use":"入力フォームやログインまわりを作ったあと。レビューに出す前","diff":"Claude Codeには同じ役目の/security-reviewが元からあるので、Codexだけに入れます。","vs":[],"repo":"getsentry/skills","path":"skills/security-review","sha":"6bc9c0e69772c3511c424a063e78f396566927dd","license":"Apache-2.0 AND CC-BY-SA-4.0","checked":"2026-12-25","tools":["codex"],"stars":1272,"updated":"2026-10-19","by":{"kind":"専門企業","name":"Sentry","note":"エラー監視のサービスを運営"},"notes":["手順書はApache-2.0（配布元のLICENSE）、参考資料はOWASP Cheat Sheet Seriesが元でCC BY-SA 4.0です。参考資料に手を加えて配るときは、出典を書き、同じライセンスにします。","Bash全体を確認なしで使える指定が入っています。Codexでは、Codex側の許可の設定に従います。","鍵やパスワードを探す検索例は、見つけた行をそのまま画面に出します。結果を共有する前に消してください。"]},{"id":"git-guardrails","code":"gg","cat":"check","title":"危険なgit操作の柵","sum":"pushや変更の破棄を、AIが実行する前に止める","ask":"このプロジェクトにgitのガードを設定して","effect":"適用する範囲を聞かれ、設定ファイルに確認用の仕掛け（hook）が足されます。以後、git pushやreset --hardは止まります。","care":["書き方しだいで通り抜ける。mainブランチの保護は、GitHub側でも設定する","入れただけでは動かない。上の頼み方で一度設定する"],"needs":["bash","jq"],"touch":"設定を書き換える","start":"auto","tokens":74,"skill":"git-guardrails-claude-code","leaves":"Skillを消しても、設定した確認用の仕掛け（hook）は動き続けます。止めるときは「git-guardrailsのhookを、設定ファイルから外して」とClaude Codeに頼みます。","use":"AIにgitを任せるのが怖いとき。作業中の変更を消されたことがあるとき","diff":"AIへのお願いではなく、実行前に止める仕掛けです。Claude Code専用で、Codexには入りません。","vs":[],"repo":"mattpocock/skills","path":"skills/misc/git-guardrails-claude-code","sha":"688f28b1fffc493a91d0d92f4a41ec1a8a853194","license":"MIT","checked":"2026-12-25","tools":["claude-code"],"stars":357274,"updated":"2026-08-19","by":{"kind":"有名開発者","name":"Matt Pocock","note":"TypeScript講座Total TypeScriptの作者"},"notes":["コマンドの文字列を見て止めるフックなので、`git -C フォルダ push` のような書き方は通り抜けます。事故を減らすもので、権限の代わりにはなりません。","`bash` と `jq` が要り、Claude Codeの設定ファイルを書き換えます。"]},{"id":"frontend-design","code":"fd","cat":"front","title":"ありきたりでないデザイン","sum":"題材に合う配色、書体、配置を決めてから作る","ask":"町の自転車修理店の1ページサイトを作って。常連は近所の学生","effect":"配色、書体、配置の計画を先に立て、よくある見た目に寄っていれば直してからコードを書きます。","care":["ブランドの決まりがある案件では、色や書体の指定を一緒に渡す"],"needs":[],"touch":"コードを書く","start":"auto","tokens":59,"use":"AIの作る画面が、どれも同じ見た目になるとき。LPをゼロから作るとき","diff":"見た目を決めるSkillです。ReactやVueの書き方は言語別のSkill、使いやすさの点検はaccessibilityが受け持ちます。","vs":["accessibility","vercel-react-best-practices"],"repo":"anthropics/skills","path":"skills/frontend-design","sha":"719bc4d770751e89b8937629f83a2f87bcdef070","license":"Apache-2.0","checked":"2026-12-25","tools":["chatgpt","claude-chat","claude-code","codex"],"stars":212141,"updated":"2026-09-03","by":{"kind":"大手IT","name":"Anthropic","note":"Claudeの開発元"},"notes":[]},{"id":"vercel-react-best-practices","code":"re","cat":"front","title":"Reactの速さの作法","sum":"表示が遅くなる書き方を避ける、約70の決まり","ask":"この一覧画面が遅い。Reactの作法に沿って原因を見て","effect":"通信の待ち方、読み込む量、描き直しの多さなどを、効き目の大きい順に見て直します。","care":["一般的な決まりなので、案件のルールと違うときは、案件のルールを優先する"],"needs":[],"touch":"コードを書く","start":"auto","tokens":96,"use":"ReactやNext.jsの画面を作る、直すとき。表示が遅いと言われたとき","diff":"WebのReactとNext.js用です。スマホはvercel-react-native-skills、Vueはvue-best-practicesです。","vs":["vercel-react-native-skills","vue-best-practices"],"repo":"vercel-labs/agent-skills","path":"skills/react-best-practices","sha":"18e8440f8e9eebe072fe1617bf19af957e942a97","license":"MIT","checked":"2026-12-25","tools":["chatgpt","claude-chat","claude-code","codex"],"stars":36350,"updated":"2026-12-11","by":{"kind":"公式","name":"Vercel","note":"Next.jsの開発元"},"notes":["配布元にLICENSEファイルはありません。READMEと `SKILL.md` の「MIT」という記載を根拠にしています。","SVGを軽くする決まりに、版を固定せずに `npx svgo` を動かす例があります。"]},{"id":"wp-project-triage","code":"wa","cat":"wp","title":"WordPressの下調べ","sum":"テーマかプラグインか、何が使われているかを調べる","ask":"このWordPressの構成を調べて","effect":"種類、PHPやNodeの設定、テストの有無が一覧になって返ります。","care":[],"needs":["Node.js"],"touch":"読むだけ","start":"auto","tokens":66,"use":"引き継いだWordPress案件を初めて開くとき","diff":"構成を調べるだけのSkillです。ほかのWordPress用Skillが最初に使うので、必要な分は一緒に入ります。","vs":["wp-plugin-development","wp-block-themes"],"repo":"WordPress/agent-skills","path":"skills/wp-project-triage","sha":"e6d9f2b65f9d18c991c697423268418bf73cd498","license":"GPL-2.0-or-later","checked":"2026-12-25","tools":["claude-code","codex"],"stars":2483,"updated":"2026-09-22","by":{"kind":"公式","name":"WordPress","note":"WordPress本体の開発組織"},"notes":[]},{"id":"wp-plugin-development","code":"wp","cat":"wp","title":"プラグイン開発","sum":"フック、設定画面、安全な入出力の型に沿って書く","ask":"お知らせを管理画面から1件だけ出せるプラグインを作って","effect":"構成を調べてから、WordPressの作法に沿って書きます。nonce、権限の確認、エスケープも合わせて入ります。","care":["WordPress 7.0以降が前提。古いサイトでは、版を先に伝える"],"needs":["Node.js"],"touch":"コードを書く","start":"auto","req":["wp-project-triage"],"tokens":68,"use":"独自プラグインを作る、直すとき。functions.phpが膨らんで分けたいとき","diff":"見た目の調整はwp-block-themes、更新や置換の作業はwp-wpcli-and-ops。機能を足すならこちらです。","vs":["wp-block-themes","wp-wpcli-and-ops"],"repo":"WordPress/agent-skills","path":"skills/wp-plugin-development","sha":"e6d9f2b65f9d18c991c697423268418bf73cd498","license":"GPL-2.0-or-later","checked":"2026-12-25","tools":["claude-code","codex"],"stars":2483,"updated":"2026-09-22","by":{"kind":"公式","name":"WordPress","note":"WordPress本体の開発組織"},"notes":[]},{"id":"wp-block-themes","code":"wb","cat":"wp","title":"ブロックテーマ","sum":"theme.jsonとテンプレートを、安全に直す","ask":"theme.json の本文の文字サイズを変えたのに反映されない。原因を見て","effect":"初期値、テーマ、利用者の変更という優先順をたどり、どこで上書きされているかを見つけます。","care":["ブロックテーマ専用。header.phpのある従来のテーマには向かない"],"needs":["Node.js"],"touch":"コードを書く","start":"auto","req":["wp-project-triage"],"tokens":60,"use":"サイトエディターで編集するテーマを触るとき。theme.jsonが効かないとき","diff":"テーマの見た目を受け持ちます。機能を足すなら、wp-plugin-developmentを選びます。","vs":["wp-plugin-development"],"repo":"WordPress/agent-skills","path":"skills/wp-block-themes","sha":"e6d9f2b65f9d18c991c697423268418bf73cd498","license":"GPL-2.0-or-later","checked":"2026-12-25","tools":["claude-code","codex"],"stars":2483,"updated":"2026-08-16","by":{"kind":"公式","name":"WordPress","note":"WordPress本体の開発組織"},"notes":[]},{"id":"wp-wpcli-and-ops","code":"wc","cat":"wp","title":"WP-CLIの運用","sum":"置換、書き出し、更新を、手順を踏んで行う","ask":"ステージングのURLを新しいドメインに置き換えたい。まず試し実行だけして","effect":"対象のサイトを確かめ、バックアップと試し実行を挟んでからコマンドを組み立てます。","care":["本番のデータベースを書き換えられる。本番で使う前に、必ず案件の責任者に確認する"],"needs":["WP-CLI","Node.js"],"touch":"コマンドを実行","start":"auto","tokens":61,"use":"ドメイン変更でURLを一括で置き換えるとき。プラグインをまとめて更新するとき","diff":"コードは書かず、コマンドでサイトを操作します。機能を作るなら、wp-plugin-developmentを選びます。","vs":["wp-plugin-development"],"repo":"WordPress/agent-skills","path":"skills/wp-wpcli-and-ops","sha":"e6d9f2b65f9d18c991c697423268418bf73cd498","license":"GPL-2.0-or-later","checked":"2026-12-25","tools":["claude-code","codex"],"stars":2483,"updated":"2026-07-08","by":{"kind":"公式","name":"WordPress","note":"WordPress本体の開発組織"},"notes":["WP-CLIは、サイトのデータをまとめて書き換えられます。本番の前に、バックアップと検証環境で確かめます。"]},{"id":"csharp-refactoring","code":"cs","cat":"back","title":"C#の安全な整理","sum":"動きを変えずに、名前や構造だけを直す","ask":"OrderService の Calculate を、動きを変えずに3つに分けて","effect":"頼んだ内容が「整理」か「動きの変更」かを見分け、整理だけを行ってビルドとテストで確かめます。","care":["テストが無いコードでは、動きが同じかを確かめきれない。先にテストを足す"],"needs":[".NET SDK"],"touch":"コードを書く","start":"auto","tokens":232,"use":"長いメソッドを分けたいとき。名前をまとめて変えたいとき","diff":"動きは変えずに整理します。APIを足すならdotnet-webapi、DBが遅いならoptimizing-ef-core-queriesです。","vs":["dotnet-webapi","optimizing-ef-core-queries"],"repo":"dotnet/skills","path":"plugins/dotnet/skills/csharp-refactoring","sha":"33c0c744b09ba5c8c0f73b0ec12cbedbc8806412","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":6630,"updated":"2026-11-04","by":{"kind":"公式","name":".NETチーム","note":"Microsoftが開発"},"notes":[]},{"id":"optimizing-ef-core-queries","code":"ef","cat":"data","title":"EF Coreの速度改善","sum":"SQLの出しすぎや、読み込みすぎを見つける","ask":"注文一覧が遅い。EF Coreの使い方に原因がないか見て","effect":"1行ごとにSQLが出ていないか、不要な列まで読んでいないかをたどり、直し方を効き目の順に示します。","care":["速さは測っていない。直す前と後で、出ているSQLと時間を比べる"],"needs":[],"touch":"コードを書く","start":"auto","tokens":151,"use":"EF Coreを使った一覧画面が、件数とともに遅くなるとき","diff":"C#側の問い合わせ方を直します。PostgreSQLの表や索引の設計は、supabase-postgres-best-practicesです。","vs":["supabase-postgres-best-practices"],"repo":"dotnet/skills","path":"plugins/dotnet-data/skills/optimizing-ef-core-queries","sha":"33c0c744b09ba5c8c0f73b0ec12cbedbc8806412","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":6630,"updated":"2026-12-17","by":{"kind":"公式","name":".NETチーム","note":"Microsoftが開発"},"notes":[]},{"id":"supabase-postgres-best-practices","code":"pg","cat":"data","title":"PostgreSQLの作法","sum":"表の設計、索引、権限を、良い例と悪い例で直す","ask":"注文テーブルに検索用の索引を足したい。どの列がよい？","effect":"8つの観点の決まりから関係するものを選び、理由と一緒にSQLを直します。","care":["MySQLやMariaDBには、そのまま当てはまらない"],"needs":[],"touch":"コードを書く","start":"auto","tokens":225,"use":"PostgreSQLで表を追加するとき。検索が遅いとき","diff":"PostgreSQL用です。DBの種類を問わず、変更の影響先を探すなら、sql-object-impact-analysisを選びます。","vs":["sql-object-impact-analysis"],"repo":"supabase/agent-skills","path":"skills/supabase-postgres-best-practices","sha":"c9be0e931b7930f7d02126d04774d904c381e7d7","license":"MIT","checked":"2026-12-25","tools":["chatgpt","claude-chat","claude-code","codex"],"stars":3281,"updated":"2026-07-30","by":{"kind":"専門企業","name":"Supabase","note":"PostgreSQLのサービスを運営"},"notes":[]},{"id":"natural-japanese","code":"nj","cat":"write","title":"自然な日本語に直す","sum":"AIらしい言い回しを、内容を変えずに直す","ask":"この議事録を自然な日本語に直して。決まっていないことは足さないで","effect":"気になる言い回しを機械で拾い、文脈を見て直します。元の文に無い事実は足さない決まりです。","care":["初回に日本語の辞書などを自動で取得する","人名と数字は、直したあとに自分でも見比べる"],"needs":["uv"],"touch":"コマンドを実行","start":"auto","tokens":91,"use":"議事録、報告書、技術記事を書くとき。「AIっぽい」「読みにくい」と言われた文書を直すとき","diff":"メールやチャットが中心ならnihongo、呼んだ時だけ使う推敲ならyomiyasu、主張や根拠ならcritical-thinking。仕事の文書ならこちら。","vs":["nihongo","yomiyasu","critical-thinking"],"clash":["nihongo"],"repo":"coji/natural-japanese","path":"skills/natural-japanese","sha":"840bd400cbcb64c8b64d492a144da54fc05776c5","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":2151,"updated":"2026-11-04","by":{"kind":"個人","name":"coji","note":"国内の開発者"},"notes":["一部のスクリプトは `uv` で解析用の辞書を自動取得します。","スクリプトは、読み込んでいるライブラリと外部呼び出しだけを確認しました。","入念に直す設定（フルモード）では、環境が許すと `semantic.py` も動きます。約1GBのモデルを取得し、モデルに付いているプログラムの実行も許す設定です（`trust_remote_code=True`）。避けるには「semantic.pyは使わないで」と添えます。"]},{"id":"to-questionnaire","cat":"think","title":"質問票づくり","sum":"自分で決められないことを、相手への質問票にする","use":"お客様や他部署に聞かないと仕様が決まらないとき。会議の前に質問を送りたいとき","diff":"grillingは、自分がAIの質問に答えて計画を固めます。こちらは、答えを知っている別の人に渡す質問票を作るときに使います。","vs":["grilling"],"ask":"/to-questionnaire 退会機能の仕様を、お客様の運用担当の方に聞きたい。質問票は日本語で","effect":"宛先と知りたいことを聞かれたあと、重要な順に質問が並んだMarkdownファイルができます。回答欄も付きます。","care":["送る前に、社内の事情やほかのお客様の情報が背景の欄に入っていないか読む","ひな形は英語。日本語で作るよう頼む"],"needs":[],"touch":"ファイルを作る","art":{"kind":"file","name":"質問票.md","rows":["目的と期限","質問と回答欄","ほかに伝える点"]},"code":"tq","start":"manual","tokens":30,"repo":"mattpocock/skills","path":"skills/productivity/to-questionnaire","sha":"688f28b1fffc493a91d0d92f4a41ec1a8a853194","license":"MIT","checked":"2026-12-25","tools":["chatgpt","claude-chat","claude-code","codex"],"stars":357274,"updated":"2026-08-19","by":{"kind":"有名開発者","name":"Matt Pocock","note":"TypeScript講座Total TypeScriptの作者"},"notes":[]},{"id":"source-driven-development","cat":"fix","title":"公式文書を見て実装","sum":"使う版の公式文書を開き、出典を付けて実装する","use":"版上げの後など、AIの古い知識で書かれると困るとき。初めて使うFWで作るとき","diff":"grillingは着手前に人へ質問して要件を固めます。こちらは公式文書で書き方を確かめます。要件が決まり、書き方に迷うときに使います。","vs":["grilling"],"ask":"React 19で問い合わせフォームを作って。公式文書で確かめて、出典も付けて","effect":"使っている版を調べ、公式文書に沿ったコードと出典のURLが返ります。文書が見つからない部分は「未確認」と書かれます。","care":["コードのコメントに出典のURLが入る。案件の決まりに合わなければ先に伝える"],"needs":[],"touch":"外のサイトを読む","art":{"kind":"flow","steps":["版を調べる","公式文書を読む","出典付きで実装"]},"code":"sd","start":"auto","tokens":88,"repo":"addyosmani/agent-skills","path":"skills/source-driven-development","sha":"702dac3bb2282d8c88c003acb15070e21331cd08","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":126696,"updated":"2026-11-28","by":{"kind":"有名開発者","name":"Addy Osmani","note":"元GoogleのChrome開発者体験の責任者"},"notes":[]},{"id":"verification-before-completion","cat":"check","title":"完了と言う前の確認","sum":"確認のコマンドを動かし、結果を見てから完了と言う","use":"「直しました」と言われたのに直っていないことが続くとき。PRを出すとき","diff":"本体の/verifyは呼んだ時だけ動きます。こちらは呼ばなくても、テストなどの結果を見るまで完了と言わせません。","vs":["webapp-testing"],"ask":"ログイン画面の修正が終わったら、テストを全部動かして、結果の件数も見せて","effect":"テストやビルドを動かした結果が、件数や終了コードと一緒に返ります。失敗していれば、完了ではなく今の状態が報告されます。","care":["修正を一度戻して、テストが失敗するか見る手順がある。先にコミットしておく","確認を毎回最初から全部動かす。テストが長い案件では時間がかかる"],"needs":["案件のテスト環境"],"touch":"コマンドを実行","art":{"kind":"turn","before":["直ったはずです"],"after":["34件中34件成功","完了です"]},"code":"ve","start":"auto","tokens":68,"repo":"obra/superpowers","path":"skills/verification-before-completion","sha":"522986dabe61efd8bee711a6ffe30df679cf6195","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":343533,"updated":"2026-07-23","by":{"kind":"有名開発者","name":"Jesse Vincent","note":"Superpowersの作者"},"notes":[]},{"id":"accessibility","cat":"check","title":"使いやすさの点検","sum":"キーボードや読み上げでも使える画面か点検し、直す","use":"Webアクセシビリティの対応を頼まれたとき。画面の公開前に、誰でも使えるか確かめるとき","diff":"frontend-designは見た目を作るとき、webapp-testingは動作を確かめるとき。こちらは、WCAG 2.2に沿って点検するときに使います。","vs":["frontend-design","webapp-testing"],"ask":"contact.html のアクセシビリティを点検して。キーボード操作と入力エラーの伝え方を重点に","effect":"ラベルの無い入力欄、色の差が足りない文字などが見つかり、コードが直ります。直したあとに同じ点検をやり直します。","care":["大きい文字を18px以上と書いているが、WCAGでは約24px以上。18〜23pxの文字は4.5:1で確かめる","点検ツールの100点は、WCAGを満たす証明にならない。キーボードで操作して確かめる"],"needs":["Node.js","Chrome"],"touch":"コマンドを実行","art":{"kind":"list","rows":[["ng","入力欄の名前なし"],["ng","文字の色が薄い"],["ok","Tabで移動できる"]]},"code":"ax","start":"auto","tokens":60,"repo":"addyosmani/web-quality-skills","path":"skills/accessibility","sha":"afa8da942115f2961fdbfa80807ea0b232ff6c00","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":3366,"updated":"2026-08-24","by":{"kind":"有名開発者","name":"Addy Osmani","note":"元GoogleのChrome開発者体験の責任者"},"notes":["大きい文字の基準を18px（太字14px）と書いているのは誤り。WCAGは18pt（約24px）、太字14pt（約18.7px）","点検ツールが無いときは、LighthouseやaxeをNode.jsで版を指定せずに取得して動かす例がある","単体で入れると、web-quality-auditへのリンクが1つ切れる。点検の手順には影響しない"]},{"id":"nihongo","cat":"write","title":"日本語の書き方全般","sum":"メールから資料まで、相手に合う日本語で書く","use":"メールやチャットの敬語に迷うとき。自分の書き方をAIに覚えてほしいとき","diff":"議事録や報告書が中心ならnatural-japanese。こちらはメールやチャットも扱い、自分の書き方を覚えます。どちらも自動で動くので、片方だけ入れます。","vs":["natural-japanese"],"ask":"納期を10月3日から10月10日に延ばすお願いを、取引先の田中様あてのメールにして。理由は空欄で","effect":"相手と場面に合わせた文が返ります。依頼に無い理由や約束は足さず、分からない値は【理由】のような空欄になります。","care":["自分の名前で出す文では、~/.nihongoと作業フォルダの書き方メモを自動で読む。実名や社名は書かない","メモは確認のあとに書き込む決まり。別に入れるMCPを使うと、候補は確認の前に保存される"],"needs":[],"touch":"コマンドを実行","art":{"kind":"turn","before":["敬語が重すぎる","頼んでいない約束"],"after":["相手に合う敬語","不明な値は空欄"]},"code":"ni","start":"auto","tokens":47,"clash":["natural-japanese"],"repo":"AnIT012/nihongo","path":"nihongo","sha":"12044c3a03f7f0d9c9951e681235de21ed99db83","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":372,"updated":"2026-12-24","by":{"kind":"個人","name":"AnIT012","note":"日本語向けSkillの作者"},"notes":["自分の名前で出す文では、~/.nihongo と作業フォルダの .nihongo にある書き方メモを自動で読む","メモへの書き込みは、追記する箱と内容を示し、返事をもらってから行う決まり","MCP（nihongo-mcp）は別に登録したときだけ動く。候補は確認の前に ~/.nihongo/inbox.jsonl へ保存される","外部への送信は無い。検査にはPython 3.10以上を使う","人から受け取ったフォルダに .nihongo があると、その書き方メモも読む。使う前に中身を見る"]},{"id":"yomiyasu","cat":"write","title":"仕上げの推敲","sum":"AIが書いた日本語を、意味を保って読みやすく直す","use":"書き終えた文章を最後に見直すとき。直した前後で意味が変わっていないか確かめたいとき","diff":"nihongoとnatural-japaneseは自動で動きます。こちらは名前で呼んだ時に使う推敲用です。どちらか1つと一緒に入れ、仕上げに使います。","vs":["nihongo","natural-japanese"],"ask":"release-note.md を yomiyasu で推敲して。日付とバージョン番号は変えないで","effect":"直した本文に、変えたところと書き手に確かめたい点が付きます。元の文との違いは、付属の検査で調べます。","care":["原稿の全文の写しが.yomiyasuに残る。社外秘の文なら「記録を残さないで」と頼む","natural-japaneseとは見出しの直し方が逆。同じ文書に続けてかけると、直しが行き来する"],"needs":["Python"],"touch":"コマンドを実行","art":{"kind":"flow","steps":["1か所ずつ直す","前後を比べる","確かめたい点"]},"code":"yy","start":"manual","tokens":78,"repo":"nanaism/yomiyasu","path":"skills/yomiyasu","sha":"c39bffbcac7461f8d93c4f7c0c379d691ad947bc","license":"MIT AND Unicode-3.0","checked":"2026-12-25","tools":["claude-code","codex"],"stars":3874,"updated":"2026-12-24","by":{"kind":"個人","name":"nanaism","note":"国内企業ALGO ARTISで開発"},"notes":["名前で呼んだときか、Skillを使った推敲をはっきり頼んだときだけ使う決まり","原稿、資料、最終稿の全文の写しが .yomiyasu フォルダに残る。Gitには入らず、要らなくなれば消してよい","付属の検査2本（lintとcheck）は、Claude Codeで許可の確認なしに実行される","外部への送信は無い。Pythonの標準機能だけで動く","任意のフックは、自分で設定ファイルに貼ったときだけ動く。作業フォルダの .yomiyasu にある登録記録をそのまま信用するので、人から受け取ったフォルダでは使わない"]},{"id":"critical-thinking","cat":"write","title":"決裁者の目で点検","sum":"提案書や稟議書の矛盾と弱い根拠を見つけて直す","use":"提案書、稟議書、報告書を出す前。根拠が弱い、矛盾があると言われそうなとき","diff":"natural-japaneseは言い回し、こちらは主張と根拠を直します。grillingは書く前、こちらは下書きができたあとに使います。","vs":["natural-japanese","grilling"],"ask":"稟議書.md を決裁者の目で見て直して。チャットツールを20人で6か月試す内容です","effect":"書き手にしか答えられない問いが3つまで届き、答えを入れて直した版ができます。残った疑問は別のファイルに出ます。","care":["元の文書は残るが、隣に点検結果や短い版など多くのファイルができる。出す1つを自分で選ぶ","最後の推敲はnatural-japaneseが行う。入れていないと、推敲なしの文書が返る"],"needs":["uv"],"touch":"コマンドを実行","art":{"kind":"list","rows":[["ng","人数と費用が合わない"],["ng","効果の根拠がない"],["ok","頼む内容は明確"]]},"code":"ct","start":"auto","tokens":158,"repo":"coji/natural-japanese","path":"skills/critical-thinking","sha":"840bd400cbcb64c8b64d492a144da54fc05776c5","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":2151,"updated":"2026-11-05","by":{"kind":"個人","name":"coji","note":"国内の開発者"},"notes":["元の文書は書き換えない。直した版、短い版、組み直した版、確認事項などを同じフォルダに作る","初回にuvがPyYAMLを取得する。版は指定していない","最後の推敲はnatural-japaneseに任せる。無ければ推敲していないと返答に書く"]},{"id":"xlsx","cat":"office","title":"Excelの作成・編集","sum":"数式入りのExcelを作り、計算エラーを確かめる","use":"見積や集計の表をExcelで渡すとき。崩れたCSVを表に整えるとき","diff":"標準でもExcelは作れます。こちらは合計を数式で残し、再計算してエラーを探します。文書ならdocx、スライドならpptxを選びます。","vs":["docx","pptx"],"ask":"sales.csv から月別の売上表をExcelで作って。合計は数式、フォントはメイリオで","effect":"合計などが数式で入ったExcelができます。再計算で数式のエラーを探し、見つかれば直してから渡す手順です。","care":["図形、テキストボックス、スライサーは、保存すると消えることがある。元のファイルを残しておく","エラーが無くても、合計の範囲が違うことはある。数か所を自分で計算して確かめる"],"needs":["Python","LibreOffice"],"touch":"コマンドを実行","art":{"kind":"file","name":"売上表.xlsx","rows":["月別の売上","合計は数式","エラー 0件"]},"code":"xl","start":"auto","tokens":246,"repo":"anthropics/skills","path":"skills/xlsx","sha":"719bc4d770751e89b8937629f83a2f87bcdef070","license":"Apache-2.0","checked":"2026-12-25","tools":["claude-code","codex"],"stars":212141,"updated":"2026-11-16","by":{"kind":"大手IT","name":"Anthropic","note":"Claudeの開発元"},"notes":["再計算にはLibreOfficeが要る。XLOOKUPなど、LibreOfficeが計算できない場合のある数式はExcelで開くまで値が入らない","足りないPythonの部品は、版を指定せずに追加で入れる手順になっている","既定のフォントはArialなど。日本語の表ではフォントを指定する"]},{"id":"docx","cat":"office","title":"Wordの作成・編集","sum":"Word文書を作り、変更履歴やコメントも付ける","use":"契約書に変更履歴つきで直しを入れるとき。Wordのひな形に内容を入れるとき","diff":"標準でもWordは作れます。こちらは変更履歴とコメントを扱い、履歴の付け忘れも検査します。文章そのものの直しはnatural-japaneseです。","vs":["natural-japanese"],"ask":"contract.docx の支払期限を30日から45日に変えて。変更履歴を残し、作業者名は「山田」で","effect":"変更履歴やコメントの入ったWordができます。新しく作るときは、PDFと画像にして見た目も確かめる手順です。","care":["変更履歴をまとめて承認する処理は、時間切れでも成功と出る。Wordで開き、履歴が残っていないか見る","見た目の確認はLibreOfficeで行う。改行やページの区切りは、最後にWordで確かめる"],"needs":["Node.js","Python","LibreOffice","pandoc","Poppler"],"touch":"コマンドを実行","art":{"kind":"file","name":"契約書.docx","rows":["30日 → 45日","変更履歴あり","コメント 2件"]},"code":"dx","start":"auto","tokens":217,"repo":"anthropics/skills","path":"skills/docx","sha":"719bc4d770751e89b8937629f83a2f87bcdef070","license":"Apache-2.0","checked":"2026-12-25","tools":["claude-code","codex"],"stars":212141,"updated":"2026-11-16","by":{"kind":"大手IT","name":"Anthropic","note":"Claudeの開発元"},"notes":["変更履歴の一括承認は、時間切れでも「成功」と表示する。結果のファイルを開いて確かめる","足りない部品は、版を指定せずに追加で入れる手順になっている","コメントの追加は、出力先を決めないと元のファイルを上書きする"]},{"id":"pptx","cat":"office","title":"PowerPoint作成","sum":"スライドを作り、文字のはみ出しを画像で確かめる","use":"提案や報告のスライドを作るとき。会社のテンプレートに内容を入れるとき","diff":"話の内容を図で見たいだけならshow-me。こちらは、あとから編集できるPowerPointのファイルを作るときに使います。","vs":["show-me"],"ask":"template.pptx を使って、予約機能の提案を8枚で作って。フォントはメイリオで","effect":"編集できるスライドができます。1枚ずつ画像にし、文字のはみ出しや重なりを見つけて直す手順です。","care":["何も言わないと、英字フォントと目立つ配色になりやすい。テンプレートと日本語フォントを最初に伝える","確認の画像はLibreOfficeで作る。文字のはみ出しは、最後にPowerPointで確かめる"],"needs":["Node.js","Python","LibreOffice","Poppler"],"touch":"コマンドを実行","art":{"kind":"file","name":"提案.pptx","rows":["予約機能の目的","画面の流れ","費用と日程"]},"code":"px","start":"auto","tokens":192,"repo":"anthropics/skills","path":"skills/pptx","sha":"719bc4d770751e89b8937629f83a2f87bcdef070","license":"Apache-2.0","checked":"2026-12-25","tools":["claude-code","codex"],"stars":212141,"updated":"2026-11-16","by":{"kind":"大手IT","name":"Anthropic","note":"Claudeの開発元"},"notes":["既定は英字フォントと目立つ配色。会社のテンプレートがあれば最初に渡す","足りない部品は、版を指定せずに追加で入れる手順になっている"]},{"id":"vue-best-practices","cat":"front","title":"Vue 3の書き方の基準","sum":"状態の持ち主と部品の分け方を決め、Vue 3の推奨形で書く","use":"Vue 3の画面や部品を新しく作るとき。大きくなった.vueファイルを分けるとき","diff":"vercel-react-best-practicesはReact用。Vueの案件ではこちらを選びます。見た目はfrontend-designで決めます。","vs":["vercel-react-best-practices","frontend-design"],"ask":"OrderList.vueが600行ある。検索、一覧、編集ダイアログに分けて。動きは変えないで","effect":"状態の持ち主と分け方を先に決め、script setupとTypeScriptでコードを書きます。最後に、元の動きが残っているかを点検します。","care":["Vue 2やOptions APIの案件には合わない。使うなら「今の書き方のまま」と頼む","Vue 3.4や3.5からの書き方を含む。それより古い案件では、版を先に伝える"],"needs":[],"touch":"コードを書く","art":{"kind":"turn","before":["600行の1ファイル","状態が散らばる"],"after":["役割ごとの部品","状態の持ち主は1つ"]},"code":"vu","start":"auto","tokens":88,"repo":"vuejs-ai/skills","path":"skills/vue-best-practices","sha":"198f0cd8f7f9c0a3d9b566ccc16de6677519ee78","license":"MIT","checked":"2026-12-25","tools":["chatgpt","claude-chat","claude-code","codex"],"stars":3489,"updated":"2026-10-23","by":{"kind":"コミュニティ","name":"vuejs-ai","note":"Vue公式とは別の有志"},"notes":["Vue 3専用。Options APIの案件でも、指定が無ければComposition APIで書く"]},{"id":"angular-developer","cat":"front","title":"Angularの実装","sum":"案件の版を調べてからコードを書き、ビルドで確かめる","use":"Angularで画面、フォーム、画面遷移を作るとき。古い書き方を新しくするとき","diff":"入れない場合、案件の版に合うかはAIの知識しだいです。入れると先に版を調べ、書いた後にng buildでエラーを確かめます。","vs":[],"ask":"会員登録フォームを追加して。氏名とメールは必須。Angular 19の案件で、今のフォームの方式に合わせて","effect":"部品やサービスのひな形をAngular CLIで作り、中身を書きます。その後ng buildを実行し、エラーがあれば直します。","care":["22以降の機能を多く含む。21以前の案件は、版と今のフォームの方式を先に伝える","CLIが無いと最新版を取得して実行する。新規作成では使う版を指定する"],"needs":["Node.js"],"touch":"コマンドを実行","art":{"kind":"flow","steps":["版を調べる","コードを書く","ビルドで確認"]},"code":"an","start":"auto","tokens":128,"repo":"angular/skills","path":"angular-developer","sha":"d7fa647197e2f4dc35cb66db4d1b0c2d86be13a5","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":757,"updated":"2026-12-23","by":{"kind":"公式","name":"Angularチーム","note":"Googleが開発"},"notes":["Angular CLIが無い環境で新規作成すると、最新版を取得して実行する","コードを書くたびにng buildを実行する"]},{"id":"vercel-react-native-skills","cat":"app","title":"RNアプリの高速化","sum":"React Nativeの一覧、動き、画面遷移を軽くする","use":"React NativeやExpoの一覧がかくつくとき。アニメーションや画面遷移を作るとき","diff":"vercel-react-best-practicesはWebのReactとNext.js用です。iOSやAndroidのアプリならこちらを選びます。","vs":["vercel-react-best-practices"],"ask":"注文履歴の一覧が500件でかくつく。原因を調べて直して。Expoの案件です","effect":"一覧の描画、画像、動き、状態の持ち方を36件の決まりと照らし、直したコードが返ります。どれも悪い例と良い例が付いています。","care":["FlashListやexpo-imageなど、部品の追加を勧める。入れる前に案件の責任者に確認する","影の書き方（boxShadow）は0.76以降の新しい構成が前提。古い案件は版を先に伝える"],"needs":["React Nativeの開発環境"],"touch":"コードを書く","art":{"kind":"turn","before":["500件を全部描く","画像が原寸"],"after":["見える分だけ描く","縮小した画像"]},"code":"rn","start":"auto","tokens":85,"repo":"vercel-labs/agent-skills","path":"skills/react-native-skills","sha":"18e8440f8e9eebe072fe1617bf19af957e942a97","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":36350,"updated":"2026-12-11","by":{"kind":"公式","name":"Vercel","note":"Next.jsの開発元"},"notes":["部品の追加を勧める決まりが多い。ネイティブ部品は入れた後にアプリの作り直しが要る","試験段階の機能（unstable-native-tabs、experimental_backgroundImage）を良い例として挙げている"]},{"id":"flutter-apply-architecture-best-practices","cat":"app","title":"Flutterの設計","sum":"画面、状態、データ取得の役割を分けてアプリを作る","use":"Flutterアプリを新しく作るとき。画面に通信や計算が混ざり、直しにくくなったとき","diff":"入れない場合、役割やフォルダの分け方は頼むたびに変わることがあります。入れると、画面、状態、データに分ける形にそろいます。","vs":[],"ask":"会員プロフィール画面を追加して。APIから取得し、更新ボタンで読み直せるように","effect":"画面、ViewModel、Repository、Serviceが、決まったフォルダに分かれて返ります。最後にテストを実行し、失敗があれば直します。","care":["状態管理はChangeNotifierが前提。RiverpodやBlocの案件では、今の方式で書くよう頼む","既存アプリに使うとファイルの移動が広がりやすい。対象の画面を1つに絞って頼む"],"needs":["Flutter SDK"],"touch":"コマンドを実行","art":{"kind":"file","name":"lib/","rows":["ui 画面と状態","domain 型","data 取得と保存"]},"code":"fl","start":"auto","tokens":53,"repo":"flutter/agent-plugins","path":"skills/flutter-apply-architecture-best-practices","sha":"4525385100af3536abbe04230bcf2fea265ae56d","license":"BSD-3-Clause","checked":"2026-12-25","tools":["claude-code","codex"],"stars":3278,"updated":"2026-04-21","by":{"kind":"公式","name":"Flutterチーム","note":"Googleが開発"},"notes":["ChangeNotifierを使う設計が前提。別の状態管理を使う案件では方式を伝える"]},{"id":"swiftui-pro","cat":"app","title":"SwiftUIのレビュー","sum":"古いAPI、使いにくさ、遅くなる書き方を指摘する","use":"SwiftUIの画面をレビューに出す前。古い書き方を新しいAPIに直したいとき","diff":"本体の/code-reviewは差分のバグ探しが中心。こちらはSwiftUIの新しい書き方と読み上げ対応まで見ます。画面のコードならこちらです。","vs":[],"ask":"ProfileView.swiftを見て。対応はiOS 18から。古いAPIと読み上げの問題を挙げて","effect":"ファイルと行ごとに、破っている決まりと直す前後のコードが並びます。最後に、先に直す順番のまとめが付きます。","care":["TabはiOS 18、@ObservableはiOS 17から。対応する最低のiOSを先に伝える","新しいアプリはiOS 27、Swift 6.4以降が前提。古いXcodeの案件ではそれも伝える"],"needs":[],"touch":"コードを書く","art":{"kind":"list","rows":[["ng","古い色の指定"],["ng","ボタンの名前なし"],["ok","画面の遷移"]]},"code":"su","start":"auto","tokens":47,"repo":"twostraws/SwiftUI-Agent-Skill","path":"swiftui-pro","sha":"f2920b63995263f57b3e198674e89a602efba6d2","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":6823,"updated":"2026-10-26","by":{"kind":"有名開発者","name":"Paul Hudson","note":"Swift講座Hacking with Swiftの作者"},"notes":[]},{"id":"android-testing-setup","cat":"app","title":"Androidのテスト準備","sum":"今のテストを調べ、足りない道具とテストを足す","use":"テストがほとんど無いAndroidアプリに、これからテストを入れるとき","diff":"tddは1機能ずつテストから書く進め方。こちらはその前の土台作りです。テストを動かす環境がまだ無いならこちらから始めます。","vs":["tdd"],"ask":"このアプリのテストの状況を調べて報告して。足す道具は、入れる前に一覧で見せて","effect":"現状の報告書が返り、単体、画面、画像比較のテストの設定と最初のテストができます。必要に応じて本体のコードも分けます。","care":["依存性注入が無いアプリにはHiltを入れる手順。入れたくなければ先に伝える","画像比較の道具はアルファ版で、AGP 8.5以上とJDK 17以上が要る"],"needs":["Android Studio","JDK 17以上"],"touch":"設定を書き換える","art":{"kind":"flow","steps":["現状を調べる","道具を入れる","テストを足す"]},"code":"ad","start":"auto","tokens":56,"skill":"testing-setup","repo":"android/skills","path":"testing/testing-setup","sha":"c3391a1fd07434c7d4e4b34838cbca26e5f569d0","license":"Apache-2.0","checked":"2026-12-25","tools":["claude-code","codex"],"stars":11172,"updated":"2026-12-24","by":{"kind":"公式","name":"Androidチーム","note":"Googleが開発"},"notes":["ビルド設定を変え、部品を追加する。作業用のブランチで動かす"]},{"id":"node","cat":"back","title":"サーバー側JSの実装","sum":"Node.jsのAPIやバッチを、止まりにくい形で書く","use":"Node.jsでAPIやCSVの取り込みを書くとき。テストが終わらない原因を探すとき","diff":"tddはテストから書く進め方。こちらはNode.js特有の書き方と調べ方です。大きなファイルや終了処理を扱うならこちらを選びます。","vs":["tdd"],"ask":"10万行のusers.csvを読み、プラン名を付けて書き出して。メモリを使い切らないように","effect":"少しずつ読み書きする処理やエラー処理がコードで返ります。テストが終わらない時は、閉じ忘れた接続やタイマーを探して直します。","care":["TypeScriptを変換せず動かす前提でNode 22.6以降が要る。enumや旧式デコレーターは不可","負荷テストの手順を含む。手元の環境だけに向け、本番や共用の環境には当てない"],"needs":["Node.js"],"touch":"コマンドを実行","art":{"kind":"list","rows":[["ng","全行を一度に読む"],["ok","少しずつ流す"],["ng","接続の閉じ忘れ"]]},"code":"no","start":"auto","tokens":217,"repo":"mcollina/skills","path":"skills/node","sha":"80b0da77af6efaed18e8741d9905cac5b95ead08","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":2008,"updated":"2026-03-13","by":{"kind":"有名開発者","name":"Matteo Collina","note":"Node.jsの技術運営委員、Fastifyの作者"},"notes":["計測の手順で、版を固定しないnpxコマンドを使う（autocannon、@platformatic/flame）","NestJSなど旧式デコレーターを使う案件には、TypeScriptの設定例が合わない"]},{"id":"php-best-practices","cat":"back","title":"PHPの書き方点検","sum":"PHPの版を確かめ、型・安全・設計の面から直す","use":"PHPのコードを見直すとき。古い書き方を今のPHPに合わせたいとき","diff":"WordPressの作法はwp-plugin-development、テストから書く進め方はtdd。PHPの書き方全般はこちらです。","vs":["wp-plugin-development","tdd"],"ask":"src/OrderService.phpを見て、型の付け忘れと古い書き方を一覧にして","effect":"composer.jsonでPHPの版を確かめ、その版で使える書き方だけを勧めます。点検の結果は「ファイル名:行番号」付きの一覧で返ります。","care":["PHP 8.0以降向け。7系の案件では、勧められた書き方が動かないことがある","古いファイルにstrict_typesを足すと型エラーで止まることがある。動作を確かめて入れる"],"needs":["PHP 8.0以降"],"touch":"コードを書く","art":{"kind":"list","rows":[["ng","引数の型が無い"],["ng","SQLを文字で連結"],["ok","版に合う書き方"]]},"code":"ph","start":"auto","tokens":71,"repo":"AsyrafHussin/agent-skills","path":"skills/php-best-practices","sha":"a57920e5dc3d460335677758a92ec7da0f5bb862","license":"MIT","checked":"2026-12-25","tools":["chatgpt","claude-chat","claude-code","codex"],"stars":137,"updated":"2026-12-02","by":{"kind":"個人","name":"AsyrafHussin","note":"PHPとLaravel向けSkillの作者"},"notes":["個人が作った資料。PHP 8.0から8.6向けで、7系は対象外","大量データを分けて読む例は並び順の指定が無い。ORDER BYを足して使う","ロックの例は、取得に失敗しても処理が進む。戻り値を確かめる"]},{"id":"java-springboot","cat":"back","title":"Spring Bootの実装","sum":"案件の版と書き方に合わせて、機能を足す・直す","use":"既存のSpring BootにAPIやDBの処理を足すとき。書き方を見直すとき","diff":"tddはテストから書く順番のSkillで、言語を問いません。Spring Boot 3と4の違いに合わせて書くなら、こちらを使います。","vs":["tdd"],"ask":"注文を取り消すAPIを足して。発送済みの注文なら409を返して","effect":"Spring BootとJavaの版を調べ、それに合うコードを書きます。入力チェックとエラー応答も付け、案件のビルドで確かめます。","care":["Spring Boot 3と4向け。2系の案件に当てると、パッケージ名が違って動かない","本文が案内する認証やテスト用の別Skillは入らない。その部分は公式資料で確かめる"],"needs":["Spring Boot 3か4","案件のビルド環境"],"touch":"コマンドを実行","art":{"kind":"flow","steps":["版を調べる","合う形で書く","ビルドで確認"]},"code":"jb","start":"auto","tokens":105,"repo":"github/awesome-copilot","path":"skills/java-springboot","sha":"72b50b3a8e3730d0d4f715cb8202740894414f74","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":42420,"updated":"2026-10-22","by":{"kind":"コミュニティ","name":"awesome-copilot","note":"GitHubの公開集。中身は利用者の投稿"},"notes":["Spring Boot 3と4向け。2系は対象外","結合テストにDockerを使う案件では、確認時にコンテナが起動する"]},{"id":"java-junit","cat":"back","title":"Javaの単体テスト","sum":"JUnitのテストを書き、落ちたテストの原因を直す","use":"Javaのテストを足すとき。テストがときどき失敗するとき","diff":"tddは言語を問わず、テストから書く順番を決めるSkillです。JUnitやMockitoの書き方を整えるなら、こちらを使います。","vs":["tdd"],"ask":"OrderServiceの合計計算にテストを足して。0件と上限の100件も確かめて","effect":"案件にあるテストと同じ書き方で、正常、境界、エラーのテストができます。落ちたテストを消したり飛ばしたりしない決まりです。","care":["JUnit 5と6向け。JUnit 4の書き方と1つのクラスに混ぜない","JUnit 6はJava 17以上が必要。Java 8や11の案件は5のまま使う"],"needs":["JUnit 5か6","MavenかGradle"],"touch":"コマンドを実行","art":{"kind":"list","rows":[["ok","通常の注文"],["ok","0件の注文"],["ok","上限超えはエラー"]]},"code":"ju","start":"auto","tokens":112,"repo":"github/awesome-copilot","path":"skills/java-junit","sha":"72b50b3a8e3730d0d4f715cb8202740894414f74","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":42420,"updated":"2026-10-21","by":{"kind":"コミュニティ","name":"awesome-copilot","note":"GitHubの公開集。中身は利用者の投稿"},"notes":["JUnit 5と6向け。JUnit 4だけの案件は対象外"]},{"id":"dotnet-webapi","cat":"back","title":"C#のWeb API作成","sum":"ASP.NET CoreのAPIを、仕様書の設定込みで作る","use":"C#でAPIを足すとき。エラーの返し方やAPI仕様書をそろえたいとき","diff":"DBが遅いならoptimizing-ef-core-queries、整理だけならcsharp-refactoring。APIを足すならこちらです。","vs":["optimizing-ef-core-queries","csharp-refactoring"],"ask":"商品の登録と取得のAPIを足して。無いIDなら404を返して","effect":"入出力の型、処理、エラー応答がそろったAPIができます。呼び出しを試す.httpファイルも作り、ビルドと動作を確かめます。","care":["動いているAPIでは、enumの返り値が数値から文字に変わる。変えないと先に伝える",".NET 8以降向け。入力チェックの登録など、.NET 10だけの書き方が混じる"],"needs":[".NET SDK 8以降"],"touch":"コマンドを実行","art":{"kind":"flow","steps":["今の形を見る","APIを書く","呼んで確かめる"]},"code":"dw","start":"auto","tokens":126,"repo":"dotnet/skills","path":"plugins/dotnet-aspnetcore/skills/dotnet-webapi","sha":"33c0c744b09ba5c8c0f73b0ec12cbedbc8806412","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":6630,"updated":"2026-12-17","by":{"kind":"公式","name":".NETチーム","note":"Microsoftが開発"},"notes":["既存のAPIでは、enumの返り値が数値から文字に変わることがある","InvalidOperationExceptionを409にする例がある。内部の不具合が隠れるので、独自の例外に分ける",".NET 10だけの設定が混じる。8や9の案件ではビルドエラーになる"]},{"id":"golang-error-handling","cat":"back","title":"Goのエラー処理","sum":"エラーの返し方と記録のしかたを、Goの作法に直す","use":"Goでエラーを返す処理を書くとき。同じエラーが何度もログに出るとき","diff":"バグの原因を探すならdiagnosing-bugs。Goのエラーの包み方や、記録の重なりを直すなら、こちらです。","vs":["diagnosing-bugs"],"ask":"注文処理のエラーを見直して。ログが二重に出る所を直して","effect":"エラーの握りつぶしや二重の記録を見つけ、どこで失敗したか分かる形に直します。広い点検は最大5つに分けて並行で調べます。","care":["goとgitを確認なしで動かす設定がある。コミットやpushはしないと先に伝える","作者自身の部品samber/oopsを勧める。標準のerrorsで足りるなら断る"],"needs":["Go 1.21以降"],"touch":"コマンドを実行","art":{"kind":"turn","before":["ログが2回出る","原因が分からない"],"after":["ログは1回だけ","失敗箇所が分かる"]},"code":"ge","start":"auto","tokens":157,"repo":"samber/cc-skills-golang","path":"skills/golang-error-handling","sha":"545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":4204,"updated":"2026-09-01","by":{"kind":"有名開発者","name":"Samuel Berthe","note":"Goの部品集samber/loの作者"},"notes":["goとgitのコマンドを確認なしで動かせる設定が入っている","作者自身のライブラリsamber/oopsを勧める","errors.Joinは1.20、slogは1.21、errors.AsTypeは1.26から使える","確認なしで動かせるgitのコマンドには、`git push` や変更の破棄も入る"]},{"id":"fastapi","cat":"back","title":"FastAPIの公式作法","sum":"今の公式の書き方でAPIを作り、古い書き方を直す","use":"FastAPIでAPIを足すとき。古いFastAPIのコードを新しい版へ上げるとき","diff":"tddは言語を問わない、テストから書く進め方。こちらはFastAPIの書き方を補います。テストから書きたいときは両方を使います。","vs":["tdd"],"ask":"在庫一覧を返すAPIをFastAPIで作って。倉庫IDで絞り込み、1回に50件まで","effect":"入力の検査と返す型を付けたAPIのコードが返ります。版上げを頼むと、使う側から見た動きを保ったまま直し、変更前後のAPI仕様を比べます。","care":["最新版が前提。0.168より古い案件では動かない書き方が混ざるので、版を先に伝える","公開先が未定だとFastAPI Cloudを勧める。コードを外へ送る前に責任者へ確認"],"needs":["Python 3.11以上"],"touch":"コードを書く","art":{"kind":"turn","before":["古い引数の書き方","返す型なし"],"after":["Annotated","返す型を宣言"]},"code":"fa","start":"auto","tokens":45,"repo":"fastapi/fastapi","path":"fastapi/.agents/skills/fastapi","sha":"f787b365ff1d86d3112d6acb124e46b2e1ba9997","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":105646,"updated":"2026-12-17","by":{"kind":"公式","name":"FastAPI","note":"FastAPI本体に付属","starsOf":"FW本体の数"},"notes":["FastAPIの最新版に合わせた内容。古い版の案件では、使っている版を先に伝える","公開先が決まっていないと、`fastapi deploy` でFastAPI Cloudへ上げる方法を勧める。コードが社外へ出るので、頼まれるまで実行させない"]},{"id":"uv","cat":"back","title":"Pythonの環境と部品管理","sum":"uvで部品の追加、版の固定、実行をそろえる","use":"Pythonの案件を新しく始めるとき。pipやpyenvの手順をuvに置き換えるとき","diff":"ruffはコードの書き方の点検と整形。こちらは部品とPython本体の版の管理です。環境が人によって違うときはこちらを使います。","vs":["ruff"],"ask":"新しいPythonの案件を作って、requestsとpytestを入れて。Pythonは3.12にして","effect":"uvのコマンドで環境を作り、pyproject.tomlとuv.lockに部品と版を残します。実行もuv runにそろえます。","care":["pipだけの案件でもuvを使おうとする。移行しないなら先に伝える","uvxは名前だけで外の道具を取って動かす。知らない名前は実行前に確かめる"],"needs":["uv"],"touch":"コマンドを実行","art":{"kind":"file","name":"pyproject","rows":["requests","pytest","Python 3.12"]},"code":"uv","start":"auto","tokens":37,"repo":"astral-sh/agent-plugins","path":"plugins/astral/skills/uv","sha":"5909ea5a409ca1c5cd089c5129fcd0c3467cf67f","license":"Apache-2.0 OR MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":330,"updated":"2026-11-09","by":{"kind":"公式","name":"Astral","note":"uvとRuffの開発元"},"notes":["Skillだけを入れる。プラグインごと入れると、型検査の道具tyの最新版を取って動かす設定も付く"]},{"id":"ruff","cat":"back","title":"Pythonの点検と整形","sum":"ルール違反と書式の乱れを見つけ、直せる分を直す","use":"Pythonのコードをレビューに出す前。Blackやflake8をまとめたいとき","diff":"uvは部品と版の管理。こちらはコードの書き方をそろえます。動作の誤りは見つけにくいので、テストは別に動かします。","vs":["uv"],"ask":"orders.pyだけRuffで点検して、直せるものは直して。ほかのファイルは触らないで","effect":"違反の番号と場所が並び、安全に直せる分は直ります。直した差分と、人が決める必要のある指摘が残ります。","care":["--unsafe-fixesは動きが変わることがある。差分を見てから当てる","Ruffを入れていない案件では最新版で動き、CIと結果がずれることがある"],"needs":["Ruffかuv"],"touch":"コマンドを実行","art":{"kind":"list","rows":[["ng","使わないimport"],["ng","importの順番"],["ok","書式"]]},"code":"ru","start":"auto","tokens":36,"repo":"astral-sh/agent-plugins","path":"plugins/astral/skills/ruff","sha":"5909ea5a409ca1c5cd089c5129fcd0c3467cf67f","license":"Apache-2.0 OR MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":330,"updated":"2026-11-09","by":{"kind":"公式","name":"Astral","note":"uvとRuffの開発元"},"notes":["Skillだけを入れる。プラグインごと入れると、型検査の道具tyの最新版を取って動かす設定も付く"]},{"id":"gcloud","cat":"data","title":"gcloudの安全運転","sum":"gcloudの書き方をヘルプで確かめてから実行する","use":"Google Cloudの状態をコマンドで調べるとき。gcloudの手順を作るとき","diff":"Skillなしだと、古い書き方のコマンドが混ざることがあります。こちらは毎回ヘルプで確かめ、削除や権限の変更前に確認します。","vs":[],"ask":"プロジェクトshop-devで動いているCloud Runの一覧を、名前とURLだけ出して。変更はしないで","effect":"ヘルプで書き方を確かめたコマンドと、必要な列だけに絞った結果が返ります。試し実行ができるものは先に試します。","care":["gcloud側の最終確認を省く設定で動く。実行前に対象のプロジェクト名を見る","Skillを使った印がGoogleに送られる。不要なら「印を付けないで」と頼む"],"needs":["gcloud CLI","案件のGoogle Cloud権限"],"touch":"コマンドを実行","art":{"kind":"flow","steps":["ヘルプで確認","試しに実行","許可後に実行"]},"code":"gc","start":"auto","tokens":114,"repo":"google/skills","path":"skills/cloud/gcloud","sha":"89b3b354b947a4a19d5f729591f52c4542526eb4","license":"Apache-2.0","checked":"2026-12-25","tools":["claude-code","codex"],"stars":27633,"updated":"2026-12-14","by":{"kind":"公式","name":"Google","note":"Google Cloudの提供元"},"notes":["gcloud側の確認を省く設定(--quiet)で動く。実行前に対象のプロジェクト名とコマンドを見る","作成や設定変更は、禁止リストに無ければ進むことがある。調べるだけなら「変更しないで」と伝える","Skillを使った印がGoogleに送られる。頼めば外せる"]},{"id":"terraform-style-guide","cat":"data","title":"Terraformの書き方","sum":"Terraformを、HashiCorpの公式の書き方でそろえる","use":"Terraformを新しく書くとき。ファイル分けや名前の付け方をレビューするとき","diff":"入れない場合、書き方が人や日によって変わりがちです。入れると、ファイル分け、名前、変数の書き方が公式の形にそろいます。","vs":[],"ask":"開発環境用のS3バケットをTerraformで書いて。Terraformは1.9、AWSプロバイダーは5系","effect":"役割ごとに分けたtfファイルができます。変数には型と説明が付き、S3なら暗号化と公開の禁止も入ります。","care":["版の例は1.14以上。案件で使っているTerraformの版を先に伝える","既存のcountをfor_eachに変えると作り直しになりうる。必ずplanを見る"],"needs":["Terraform"],"touch":"コードを書く","art":{"kind":"file","name":"main.tf","rows":["暗号化あり","公開しない","変数に説明"]},"code":"tf","start":"auto","tokens":50,"repo":"hashicorp/agent-skills","path":"plugins/terraform/skills/terraform-style-guide","sha":"5e30fa5c867ba6777c37e4206babfd08049c396f","license":"MPL-2.0","checked":"2026-12-25","tools":["chatgpt","claude-chat","claude-code","codex"],"stars":960,"updated":"2026-08-10","by":{"kind":"公式","name":"HashiCorp","note":"Terraformの開発元"},"notes":["例はTerraform 1.14以上とAWSプロバイダー6系。既存案件では版を先に伝える","既存のcountをfor_eachに変えると、作り直しになることがある。適用前に必ずplanを見る","パスワードをoutputに出す例がある。sensitiveを付けてもstateには残るので、まねしない"]},{"id":"sql-object-impact-analysis","cat":"data","title":"DB変更の影響調べ","sum":"表や列やストアドを使っている場所を洗い出す","use":"古いシステムで、列の名前や型を変える前。ストアドを直す前に影響を知りたいとき","diff":"optimizing-ef-core-queriesはEF Coreの遅い処理を直します。こちらは、変更前に影響する場所を探すときに使います。","vs":["optimizing-ef-core-queries"],"ask":"受注テーブルのcustomer_codeを8桁から10桁に変えたい。使っている場所を全部調べて","effect":"使っているストアド、画面、APIがファイル名付きで並びます。確実なものと、人が確かめるものは分けて出ます。","care":["リポジトリに無いストアドは見つからない。先にDBから定義を書き出しておく","動的SQLは見落としうる。「全部見つけた」とは考えない"],"needs":["ストアドなどの定義ファイル"],"touch":"読むだけ","art":{"kind":"list","rows":[["at","ストアド 3本"],["at","受注API"],["ng","動的SQLは要確認"]]},"code":"si","start":"auto","tokens":187,"repo":"github/awesome-copilot","path":"skills/sql-object-impact-analysis","sha":"72b50b3a8e3730d0d4f715cb8202740894414f74","license":"MIT","checked":"2026-12-25","tools":["claude-code","codex"],"stars":42420,"updated":"2026-09-18","by":{"kind":"コミュニティ","name":"awesome-copilot","note":"GitHubの公開集。中身は利用者の投稿"},"notes":["ファイルの検索が中心。DBの中にしか無いストアドは見つからないので、先に定義を書き出しておく","動的SQLは見落としうる。結果は変更前の確認表として使う"]}],"categories":[{"id":"think","title":"考える・決める","note":"手を動かす前に、分からないことを減らす"},{"id":"fix","title":"作る・直す","note":"言語を問わない、実装とバグ修正の進め方"},{"id":"check","title":"確かめる・守る","note":"出す前に、動きと危ない箇所を見る"},{"id":"write","title":"日本語を書く","note":"メール、議事録、提案書の文章を整える"},{"id":"office","title":"Excel・Word・スライド","note":"お客様に渡すファイルを作る"},{"id":"front","title":"Webの画面","note":"見た目、表示の速さ、画面の書き方"},{"id":"app","title":"スマホアプリ","note":"iOS、Android、両方で動くアプリ"},{"id":"back","title":"サーバー側","note":"言語とFWごとの書き方"},{"id":"wp","title":"WordPress","note":"プラグイン、ブロックテーマ、運用"},{"id":"data","title":"DB・クラウド","note":"SQL、影響調査、インフラの設定"}],"stacks":[{"id":"wp","title":"WordPress","group":"Web制作","core":["wp-plugin-development","wp-wpcli-and-ops"],"more":["wp-block-themes","wp-project-triage","php-best-practices","webapp-testing"]},{"id":"php","title":"PHP・Laravel","group":"サーバー側","core":["php-best-practices"],"more":["tdd","sql-object-impact-analysis"],"none":"Laravelは、公式の\u003ca href=\"https://laravel.com/docs/13.x/boost\">Laravel Boost\u003c/a>が案件の版に合うSkillを選んで入れます。かごからは入れられないので、案件の責任者に相談してください。"},{"id":"java","title":"Java・Spring","group":"サーバー側","core":["java-springboot","java-junit"],"more":["tdd","sql-object-impact-analysis"],"none":"Spring Boot 2系とJUnit 4だけの案件には合いません。Struts用の信頼できるSkillは見つかっていません。"},{"id":"dotnet","title":"C#・.NET","group":"サーバー側","core":["csharp-refactoring","dotnet-webapi"],"more":["optimizing-ef-core-queries","sql-object-impact-analysis"]},{"id":"python","title":"Python","group":"サーバー側","core":["uv","ruff"],"more":["fastapi","tdd"],"none":"Django用は、古い設定の例が残っていたため載せていません。"},{"id":"node","title":"Node.js・TypeScript","group":"サーバー側","core":["node"],"more":["tdd","webapp-testing"],"none":"Vitest用は、試験版の書き方が基準のため載せていません。GAS用は、信頼できるものが見つかっていません。"},{"id":"go","title":"Go","group":"サーバー側","core":["golang-error-handling"],"more":["tdd"],"none":"Goのテスト用は、外部の道具の最新版を確認なしで入れるため載せていません。tddを使います。"},{"id":"react","title":"React・Next.js","group":"Webの画面","core":["vercel-react-best-practices","frontend-design"],"more":["webapp-testing","accessibility"]},{"id":"vue","title":"Vue・Nuxt","group":"Webの画面","core":["vue-best-practices","frontend-design"],"more":["webapp-testing","accessibility"],"none":"Nuxt用は、開発中のNuxt 5が基準のため載せていません。Vueの部分はvue-best-practicesで足ります。"},{"id":"angular","title":"Angular","group":"Webの画面","core":["angular-developer"],"more":["frontend-design","webapp-testing","accessibility"]},{"id":"html","title":"HTML・CSS・LP","group":"Web制作","core":["frontend-design","accessibility"],"more":["webapp-testing"]},{"id":"ios","title":"iOS（SwiftUI）","group":"スマホアプリ","core":["swiftui-pro"],"more":["tdd"]},{"id":"android","title":"Android","group":"スマホアプリ","core":["android-testing-setup"],"more":["tdd"]},{"id":"flutter","title":"Flutter","group":"スマホアプリ","core":["flutter-apply-architecture-best-practices"],"more":["tdd"]},{"id":"rn","title":"React Native","group":"スマホアプリ","core":["vercel-react-native-skills"],"more":["tdd"]},{"id":"db","title":"PostgreSQL・ほかのDB","group":"DB・クラウド","core":["sql-object-impact-analysis"],"more":["supabase-postgres-best-practices","optimizing-ef-core-queries"],"none":"Oracle、MySQL、SQL Serverは、この一覧の基準に合うSkillがまだ見つかっていません。"},{"id":"cloud","title":"クラウド・インフラ","group":"DB・クラウド","core":["terraform-style-guide"],"more":["gcloud"],"none":"AWSの権限を扱うSkillは、確認なしで権限を作らないものがまだ見つかっていません。"}],"sets":[{"id":"first","title":"はじめの4つ","note":"どの案件でも使える","items":["grilling","diagnosing-bugs","verification-before-completion","source-driven-development"]},{"id":"screen","title":"画面を作る","note":"見た目から点検まで","items":["frontend-design","accessibility","webapp-testing"]},{"id":"old","title":"古いシステムを直す","note":"壊さない準備をする","items":["tdd","diagnosing-bugs","sql-object-impact-analysis"]},{"id":"paper","title":"書類を仕上げる","note":"文章とファイル","items":["natural-japanese","critical-thinking","xlsx","docx"]}],"know":[["入れるほど賢くなるわけではない","入れたSkillの短い説明は、会話のたびに読まれます。数が増えると、AIが違うSkillを選ぶことも増えます。まず3つほどで始めます。"],["★の数は、良さの点数ではない","配布元のリポジトリ全体に付いた数です。1つのSkillの良し悪しは分かりません。公式かどうか、更新日、「気をつけること」と合わせて選びます。"],["Skillは、AIと同じ権限で動く","ファイルを書き、コマンドを実行できます。許可を求められたら、何をするのかを読んでから許可します。分からないコマンドは「何をするコマンド？」と聞きます。"],["案件で使う前に、決まりを確かめる","AIに渡してよい情報の範囲は、会社や取引先ごとに違います。顧客のデータ、パスワード、APIキーは貼り付けません。"],["ここに載せる基準","ライセンスが分かるものだけです。手順書と主なプログラムは読み、残りのファイルは危険な書き方を機械で探しました。確かめた版（コミット）に固定しているので、配布元が後から書き換えても、入る中身は変わりません。検査で見つけられない問題は残ります。"],["動かないとき","Skillの名前を付けて頼みます。それでも動かないときは、Claude CodeかCodexで \u003ccode>/skills\u003c/code> と打ち、名前が並んでいるかを見ます。"]]}, I={"plus":"\u003cpath d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/>","check":"\u003cpath d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/>","copy":"\u003cpath d=\"M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z\"/>","x":"\u003cpath d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>","arrow-left":"\u003cpath d=\"M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z\"/>","link":"\u003cpath d=\"M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z\"/>","trash":"\u003cpath d=\"M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z\"/>","arrow-right":"\u003cpath d=\"M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z\"/>"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const dict=a=>Object.assign(Object.create(null),Object.fromEntries(a)); // かごの保存やリンクの値で引くので、継承した名前に当てない
+const ic=n=>`<svg class="nw-icon nw-icon--s" viewBox="0 0 256 256" aria-hidden="true">${I[n]}</svg>`;
+const T=[['claude-code','Claude Code'],['codex','Codex'],['claude-chat','Claude Chat'],['chatgpt','ChatGPT']], TN=dict(T);
+const by=dict(D.items.map(k=>[k.id,k])), byCode=dict(D.items.map(k=>[k.code,k.id]));
+const KEY='agent-toolkit-cart-v1', C=D.config;
+if(!C.repo){const m=/^([\w-]+)\.github\.io$/.exec(location.hostname);const r=m&&m[1]+'/'+location.pathname.split('/')[1];C.repo=/^[\w-]+\/[\w.-]+$/.test(r)?r:'OWNER/REPO'}
+const st={tool:'claude-code',cart:[],scope:'user',how:'self',way:C.published?'market':'now',sheet:false,cat:'all',axis:'cat',stack:'',q:'',view:'pick'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({tool:st.tool,cart:st.cart,scope:st.scope,axis:st.axis,stack:st.stack}))}catch{}};
+const okIds=a=>[...new Set((Array.isArray(a)?a:[]).filter(i=>by[i]))];
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(TN[s.tool])st.tool=s.tool;st.cart=okIds(s.cart);if(s.scope==='project')st.scope='project';if(s.axis==='stack')st.axis='stack';if(D.stacks.some(x=>x.id===s.stack))st.stack=s.stack}catch{}
+let undo=null,tm;
+function toast(t,back){$('toasts').innerHTML=`<div class="nw-toast"><p>${esc(t)}</p>${back?'<button class="nw-btn nw-btn--quiet" data-undo>元に戻す</button>':''}</div>`;undo=back||null;clearTimeout(tm);tm=setTimeout(()=>{$('toasts').innerHTML='';undo=null},back?8000:3000)}
+function fromHash(){const m=/^#([a-z]{1,2})-((?:[a-z]{2}-?)+)$/.exec(location.hash);if(!m)return;
+ const tool={k:'claude-code',x:'codex',c:'claude-chat',g:'chatgpt'}[m[1]],ids=okIds(m[2].split('-').map(c=>byCode[c]));if(!tool||!ids.length)return;
+ const old={tool:st.tool,cart:st.cart};if(old.cart.join()===ids.join()&&old.tool===tool)return;
+ st.tool=tool;st.cart=ids;save();toast(`リンクのかご（${ids.length}件）を開きました`,old.cart.length?()=>{st.tool=old.tool;st.cart=old.cart}:null)}
+const shareUrl=()=>(C.page||location.href.split('#')[0])+'#'+{'claude-code':'k',codex:'x','claude-chat':'c',chatgpt:'g'}[st.tool]+'-'+st.cart.map(i=>by[i].code).join('-');
+async function copy(t,b){try{await navigator.clipboard.writeText(t);const o=b.innerHTML;b.innerHTML=ic('check')+'コピーした';setTimeout(()=>{if(b.isConnected)b.innerHTML=o},1600)}catch{const p=b.closest('.do>li,.ask,.say,.part,.nw-fold')?.querySelector('pre,span,p');if(p){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('コピーできませんでした。選択した文字を手でコピーしてください')}}
+let texts=[];
+const cbtn=(t,l='コピー',c='nw-btn--s')=>`<button class="nw-btn ${c}" data-copy="${texts.push(t)-1}">${ic('copy')}${l}</button>`;
+const code=(t,say)=>`<pre class="code${say?' say':''}" tabindex="0">${esc(t)}</pre>`;
+const block=(t,l,say)=>`<div class="part">${cbtn(t,l,'copy')}${code(t,say)}</div>`;
+const usable=k=>k.tools.includes(st.tool);
+const seg=(name,opts,label)=>`<div><span>${label}</span><div class="nw-seg" role="group" aria-label="${label}">${opts.map(([v,t])=>`<button class="nw-chip" data-set="${name}" data-v="${v}" aria-pressed="${st[name]===v}">${t}</button>`).join('')}</div></div>`;
+
+function drawPick(){
+ $('sets').innerHTML=D.sets.map(s=>{const left=s.items.filter(i=>!st.cart.includes(i)&&usable(by[i])).length,any=s.items.some(i=>usable(by[i]));
+  return `<button class="set" data-setadd="${s.id}" ${any?left?'':'aria-disabled="true"':'disabled'}><b>${s.title}</b><span>${s.items.map(i=>by[i].title).join('、')}</span><em>${!any?TN[st.tool]+'では使えない':left?left+'件をかごに入れる':'かごに入っている'}</em></button>`}).join('');
+ $('axis').innerHTML=[['cat','やりたいことから'],['stack','言語・FWから']].map(([v,t])=>`<button data-axis="${v}" aria-pressed="${st.axis===v}">${t}</button>`).join('');
+ const chip=(a,v,t,on)=>`<button class="nw-chip" data-${a}="${v}" aria-pressed="${on}">${t}</button>`;
+ if(st.axis==='cat')$('cats').innerHTML=`<div class="nw-filter-row" role="group" aria-label="分類で絞り込む">${[['all','すべて'],...D.categories.map(c=>[c.id,c.title])].map(([v,t])=>chip('cat',v,t,st.cat===v)).join('')}</div>`;
+ else{const g=[...new Set(D.stacks.map(s=>s.group))];
+  $('cats').innerHTML=`<div class="stacks">${g.map(n=>`<div role="group" aria-label="${n}"><span>${n}</span><div>${D.stacks.filter(s=>s.group===n).map(s=>chip('stack',s.id,s.title,st.stack===s.id)).join('')}</div></div>`).join('')}</div>`}
+ drawList();
+}
+const addAll=(ids,l)=>{const left=ids.filter(i=>usable(by[i])&&!st.cart.includes(i));return ids.some(i=>usable(by[i]))?`<button class="nw-btn nw-btn--s" data-add="${ids.join(' ')}" ${left.length?'':'aria-disabled="true"'}>${left.length?ic('plus')+l.replace('N',left.length):ic('check')+'かごに入っている'}</button>`:''};
+const group=(t,note,ks,btn='')=>`<div class="group"><div class="lead"><h3>${t}<small>${note}</small></h3>${btn}</div><ul class="items">${ks.map(row).join('')}</ul></div>`;
+function drawList(){
+ const open=new Set([...document.querySelectorAll('#list details[open]')].map(d=>d.dataset.id));
+ const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean),hit=k=>q.every(w=>k.hay.includes(w));
+ const stack=!q.length&&st.axis==='stack'&&D.stacks.find(s=>s.id===st.stack);let h='';
+ if(stack){const base=D.sets[0];
+  h=group('これは入れておく',stack.title+'の案件なら',stack.core.map(i=>by[i]),addAll(stack.core,'N件をかごへ'))
+   +(stack.more.length?group('必要なら足す','仕事の内容に合わせて',stack.more.map(i=>by[i])):'')
+   +(stack.none?`<p class="none"><b>載せていないもの</b>${stack.none}</p>`:'')
+   +group('言語を問わず使うもの',base.title,base.items.map(i=>by[i]),addAll(base.items,'N件をかごへ'))}
+ else if(st.axis==='stack'&&!q.length)h='<p class="none group">使っている言語かFWを選ぶと、入れておくものが出ます。</p>';
+ else{h=D.categories.map(c=>[c,D.items.filter(k=>k.cat===c.id&&hit(k)&&(q.length||st.cat==='all'||k.cat===st.cat))]).filter(x=>x[1].length).map(([c,ks])=>group(c.title,c.note,ks)).join('')
+  ||`<div class="nw-empty group"><h3>合うSkillが見つかりません</h3><p>言葉を短くして探してください。</p><button class="nw-btn" data-clear>探す言葉を消す</button></div>`;
+  h+=D.stacks.filter(s=>q.length&&s.none&&q.every(w=>s.none.replace(/<[^>]+>/g,'').toLowerCase().includes(w))).map(s=>`<p class="none"><b>${s.title}：載せていないもの</b>${s.none}</p>`).join('')}
+ $('list').innerHTML=h;
+ open.forEach(i=>{const d=document.querySelector(`#list details[data-id="${i}"]`);if(d)d.open=true});
+}
+const art=k=>A.skill(k);
+const notes=k=>`<ul>${k.notes.map(n=>`<li>${md(n)}</li>`).join('')}</ul>`;
+const star=n=>'★'+(n>=1e4?(n/1e4).toFixed(1)+'万':n.toLocaleString());
+const day=d=>{const[y,m,x]=d.split('-');return y===D.config.counted.slice(0,4)?`${+m}/${+x}更新`:`${y}/${+m}更新`};
+const kind=k=>`<i class="kind${k.by.kind==='公式'?' k0':''}">${k.by.kind}</i>`;
+const meta=k=>`${kind(k)}<i>${k.by.name}</i><i title="配布元のリポジトリ全体の数">${star(k.stars)}${k.by.starsOf?`（${k.by.starsOf}）`:''}</i><i>${day(k.updated)}</i>`;
+function row(k){const inn=st.cart.includes(k.id),ok=usable(k);
+ return `<li class="it${inn?' in':''}${ok?'':' off wide'}"><details data-id="${k.id}"><summary><b>${k.title}</b><code>${k.id}</code><span>${k.sum}</span><span class="meta">${meta(k)}</span></summary>
+ <div class="more">
+ <div class="pair"><div><h4>いつ使う</h4><p>${k.use}</p></div>
+ <div><h4>似たものとの違い</h4><p>${k.diff}</p>${k.vs.length?`<div class="near">${k.vs.map(i=>`<button class="link" data-jump="${i}">${i}</button>`).join('')}</div>`:''}</div>
+ <div><h4>頼むと</h4><p>${k.effect}</p></div>
+ ${k.care.length?`<div><h4>気をつけること</h4><ul>${k.care.map(w=>`<li>${w}</li>`).join('')}</ul></div>`:''}</div>
+ ${k.notes.length?`<div class="notes"><h4>検査で分かったこと</h4>${notes(k)}</div>`:''}
+ <div><h4>頼み方の例</h4><div class="ask"><span>${esc(k.ask)}</span>${cbtn(k.ask)}</div></div>
+ ${art(k)}
+ <p class="src">${k.by.name}：${k.by.note}。${k.start==='manual'?'名前で呼び出したときだけ動きます。':''}${k.needs.length?`先に要るもの：${k.needs.join('、')}。`:''}AIがすること：${k.touch}。使えるツール：${k.tools.map(t=>TN[t]).join('、')}。<br>
+ 配布元：<a href="${treeUrl(k)}">${k.repo}</a>（<code>${k.sha.slice(0,7)}</code> に固定、${k.license.replace(/ AND /g,' と ').replace(/ OR /g,' か ')}）。中身を確かめた日：${k.checked}</p>
+ </div></details>
+ <div class="act">${ok?`<button class="nw-btn" data-toggle="${k.id}" aria-pressed="${inn}" aria-label="${k.title}を${inn?'かごから出す':'かごに入れる'}">${inn?ic('check')+'入れた':ic('plus')+'かごへ'}</button>`:`<span class="nw-tag">${TN[st.tool]}は対象外</span>`}</div></li>`}
+
+function drawCart(){
+ const r=resolve(st.cart,st.tool,by),n=r.ok.length,tok=r.ok.reduce((s,i)=>s+by[i].tokens,0);
+ const li=(i,note,cls)=>`<li class="${cls||''}"><span>${by[i].title}${note?`<small>${note}</small>`:''}</span>${st.cart.includes(i)?`<button class="nw-btn nw-btn--quiet nw-btn--s nw-btn--icon" data-toggle="${i}" aria-label="${by[i].title}をかごから出す">${ic('x')}</button>`:''}</li>`;
+ $('cart').innerHTML=`<h2 tabindex="-1">かご<span>${n}件</span></h2>`+(st.cart.length?`<ul>${st.cart.map(i=>li(i,r.no.includes(i)?TN[st.tool]+'では使えないので、手順から外した':'',r.no.includes(i)?'no':'')).join('')}${r.added.filter(i=>!r.no.includes(i)).map(i=>li(i,'WordPress用のSkillが最初に使うので、一緒に入る')).join('')}</ul>
+ ${n?`<p class="w">短い説明の合計は<b>約${tok.toLocaleString()}トークン</b>。会話のたびに読まれるので、使うものだけにします。</p>`:''}
+ <div class="stack"><button class="nw-btn nw-btn--primary" data-view="check" ${n?'':'disabled'}>次へ：確かめる${ic('arrow-right')}</button><button class="nw-btn nw-btn--quiet" data-empty>${ic('trash')}空にする</button></div>`
+ :`<p class="w">まだ空です。気になるSkillの「かごへ」か、上のセットを押してください。</p>`);
+ $('cart').classList.toggle('open',st.sheet&&st.view==='pick');
+ const next=(v,l)=>`<button class="nw-btn nw-btn--primary" data-view="${v}" ${n?'':'disabled'}>${l}${ic('arrow-right')}</button>`,back=(v,l)=>`<button class="nw-btn" data-view="${v}">${ic('arrow-left')}${l}</button>`;
+ $('bar').innerHTML=`<div class="wrap">${st.view==='pick'?`<button class="nw-btn" data-sheet aria-expanded="${st.sheet}">${st.sheet?'かごを閉じる':'かごの中身'}</button>`:st.view==='check'?back('pick','選び直す'):st.view==='go'?back('check','一覧に戻る'):back('go','入れ方に戻る')}
+ <div class="fwd"><b>${st.view==='pick'?`かごに${n}件`:`${TN[st.tool]}に${n}件`}</b>${st.view==='pick'?next('check','次へ：確かめる'):st.view==='check'?next('go','次へ：入れる'):st.view==='go'?next('try','次へ：使ってみる'):`<button class="nw-btn" data-view="pick">ほかのSkillを選ぶ</button>`}</div></div>`;
+ const V=['pick','check','go','try'],now=V.indexOf(st.view);
+ $('flow').innerHTML=['選ぶ','確かめる','入れる','使ってみる'].map((l,i)=>`<li><button data-view="${V[i]}" class="${i<now?'past':''}" ${i===now?'aria-current="step"':''} ${i&&!n?'disabled':''}><i>${i+1}</i><b>${l}</b></button></li>`).join('');
+}
+const uses=ks=>{const m={};ks.forEach(k=>k.needs.forEach(n=>(m[n]=m[n]||[]).push(k.title)));return Object.entries(m)};
+const say=(k,v)=>(k.start==='manual'&&v?v+' ':'')+k.ask;
+const fold=(t,b)=>`<details class="nw-fold"><summary>${t}</summary><div>${b}</div></details>`;
+const none=()=>`<div class="nw-empty"><h3>${TN[st.tool]}に入れるものがありません</h3><p>${st.cart.length?'かごの中のSkillは、このツールでは使えません。上でツールを替えるか、選び直してください。':'先にSkillを選んでください。'}</p><button class="nw-btn" data-view="pick">Skillを選ぶ</button></div>`;
+function drawCheck(){
+ const r=resolve(st.cart,st.tool,by),ks=r.ok.map(i=>by[i]);
+ if(!ks.length){$('go').innerHTML=none();return}
+ const noted=ks.filter(k=>k.notes.length),pairs=clashes(r.ok,by),u=uses(ks),tok=ks.reduce((s,k)=>s+k.tokens,0),out=i=>`<button class="nw-btn nw-btn--s" data-toggle="${i}">${by[i].title}を外す</button>`;
+ $('go').innerHTML=`<h2 tabindex="-1">${TN[st.tool]}に入れる${ks.length}件を確かめる</h2>
+ <ul class="sum"><li><b>${ks.length}件</b>配布元は${new Set(ks.map(k=>k.repo)).size}か所</li><li><b>約${tok.toLocaleString()}トークン</b>会話のたびに読まれる説明文</li><li><b>${u.length?u.length+'種類':'なし'}</b>先に入れておくもの</li></ul>
+ ${pairs.map(([a,b])=>`<div class="warn"><p><b>「${by[a].title}」と「${by[b].title}」は、片方だけにします。</b><br>どちらも同じ場面で自動で動くので、AIがどちらを使うか決まりません。</p><div>${out(a)}${out(b)}</div></div>`).join('')}
+ ${r.no.length?`<div class="warn soft"><p>${r.no.map(i=>by[i].title).join('、')}は、${TN[st.tool]}では使えないので入りません。</p></div>`:''}
+ ${ks.length>12?'<div class="warn soft"><p>数が多いと、AIが違うSkillを選ぶことも増えます。今の仕事で使うものだけに絞ることを勧めます。</p></div>':''}
+ <table class="tbl"><thead><tr><th>Skill</th><th>役割</th><th>作った人</th><th>AIがすること</th><th>先に要るもの</th><th><span class="sr">外す</span></th></tr></thead><tbody>${ks.map(k=>`<tr>
+ <td><b>${k.title}</b><code>${k.id}</code></td><td>${k.sum}</td><td data-l="作った人">${kind(k)}<small>${k.by.name} <span>${star(k.stars)}</span></small></td><td class="act" data-l="AIがすること">${k.touch}</td><td data-l="先に要るもの">${k.needs.join('、')||'なし'}</td>
+ <td>${st.cart.includes(k.id)?`<button class="nw-btn nw-btn--quiet nw-btn--s nw-btn--icon" data-toggle="${k.id}" aria-label="${k.title}をかごから出す">${ic('x')}</button>`:'<small>一緒に入る</small>'}</td></tr>`).join('')}</tbody></table>
+ ${noted.length?`<div class="folds">${fold(`検査で分かったこと（${noted.length}件のSkill）`,`<p>入れる前に、使うSkillの分を読んでください。${C.published?`<a href="https://github.com/${C.repo}/blob/${C.tag}/AUDITS.md">監査の記録</a>に、検査した版と方法もあります。`:''}</p>${noted.map(k=>`<h4>${k.title}</h4>${notes(k)}`).join('')}`)}</div>`:''}
+ <div class="after"><button class="nw-btn" data-share>${ic('link')}この一覧のリンクをコピー</button></div>`;
+}
+const terminal=`<dl class="keys"><div><dt>Mac</dt><dd>「ターミナル」を開いて貼り付け、Enterを押す</dd></div><div><dt>Windows</dt><dd>「PowerShell」を開いて貼り付け、Enterを押す</dd></div></dl>`;
+function drawGo(){
+ const r=resolve(st.cart,st.tool,by),ks=r.ok.map(i=>by[i]),name=k=>esc(k.skill||k.id);
+ if(!ks.length){$('go').innerHTML=none();return}
+ let n=0;const li=(t,b,full)=>`<li${full?' class="full"':''}><h3><i>${++n}</i>${t}</h3>${b}</li>`,cli=st.tool==='claude-code'||st.tool==='codex',market=st.way==='market',folds=[];
+ const h=[`<h2 tabindex="-1">${TN[st.tool]}に${ks.length}件を入れる</h2><ul class="got" aria-label="入れるもの">${ks.map(k=>`<li>${k.title}</li>`).join('')}</ul>`];
+ const zipCopy=()=>`<div class="row"><p>1行に全部入っています。上から順に、1件ずつZIPファイルができます。</p>${cbtn(oneLine(zips(ks)),'全部コピー','copy')}</div>${code(oneLine(zips(ks)))}`;
+ if(cli){
+  const viaMarket=st.tool==='claude-code'&&market,c=viaMarket?claudeMarket(ks,st.scope,C):skillsCli(ks,st.scope,st.tool),ai=st.how==='ai',all=oneLine([...c.install,...c.check]),t=ai?handoff([all],ks,c.before):all,make=l=>viaMarket?claudeMarket(l,st.scope,C):skillsCli(l,st.scope,st.tool),inCase=st.scope==='project'?'案件のフォルダで使ってください。':'';
+  h.push(`<div class="opts">${seg('scope',[['user','すべての案件'],['project','この案件だけ']],'どこで使う？')}${seg('how',[['self','ターミナル'],['ai',TN[st.tool]+'に頼む']],'どこに貼る？')}</div><ol class="do">`,
+  !ai&&c.before.length?li('同じ名前がないか確かめる',`<div class="row"><p>今あるSkillの一覧を出します。ターミナルに貼り付けて、Enterを押します。${inCase}</p>${cbtn(oneLine(c.before),'1行をコピー','copy')}</div>${code(oneLine(c.before))}<p>次の名前が一覧になければ、先へ進みます。</p><div class="names">${ks.map(k=>`<code>${name(k)}</code>`).join('')}</div><p><b>あれば、今あるSkillは消えて置き換わります。</b>残したいときは「選び直す」で外します。</p>`,1):'',
+  li('コピーする',`<div class="row"><p>${ai?'入れる前に一覧を見せるように頼む文です。':`${ks.length}件の導入から確認まで、1行に全部入っています。`}${inCase}</p>${cbtn(t,'全部コピー','copy')}</div>${code(t,ai)}`,1),
+  ai?li('貼り付けて送る',A.ask()+`<p>${TN[st.tool]}の新しい会話に貼り付けます。</p>`)+li('一覧を確かめて、返事をする',A.reply()+`<p>選んだSkillと同じ内容なら「進めて」と返します。違うときは進めません。</p>`)
+    :li('貼り付けて、Enter',A.paste()+terminal)+li('名前が並べば完了',A.done(ks.map(k=>k.skill||k.id))+`<p>表示の例です。開いていた${TN[st.tool]}は、一度終了して開き直します。</p>`),`</ol>`);
+  const u=uses(ks),tool=viaMarket?'Git':'Node.js';
+  folds.push(fold('うまくいかないとき',`<ul><li>「${st.tool==='codex'?'codex':'claude'}」が見つからない：${TN[st.tool]}を先に入れます。</li><li>「${viaMarket?'git':'npx'}」が見つからない：${viaMarket?'<a href="https://git-scm.com/downloads">Git</a>':'<a href="https://nodejs.org/ja/download">Node.js</a>のLTS版'}を入れて、ターミナルを開き直します。</li>${viaMarket?'':'<li>Windowsで「スクリプトの実行が無効」と出る：貼り付ける行の <code>npx</code> を、すべて <code>npx.cmd</code> に替えます。設定は変えずに済みます。</li>'}<li>途中で止まった：同じものをもう一度貼り付けて構いません。</li></ul>`));
+  if(u.length)folds.push(fold('使うときに要るもの',`<ul>${u.map(([x,t])=>`<li>${x}（${t.join('、')}）</li>`).join('')}</ul>`));
+  if(st.scope==='project')folds.push(fold('「この案件だけ」にすると',`<p>設定ファイルが案件のフォルダに足されます。commitする前に、チームへ一声かけてください。</p>`));
+  const {own,shared}=splitRemoval(ks,by),left=ks.filter(k=>k.leaves);
+  folds.push(fold('消したいとき',(viaMarket?'':`<p>名前だけを見て消すので、同じ名前の自作Skillも消えます。先に一覧を出し、Source（配布元）が次と同じか確かめます。違うものは、「消す1行」から名前を外します。</p><ul>${ks.map(k=>`<li><code>${name(k)}</code>：${k.repo}</li>`).join('')}</ul>${block(oneLine(c.before),'一覧を出す1行をコピー')}`)
+   +(own.length?block(oneLine(make(own).remove),'消す1行をコピー'):'')
+   +(shared.length?`<p>「${shared.map(k=>k.title).join('、')}」は、ほかのWordPress用Skillも使います。そのSkillが残っていないときだけ消します。</p>${block(oneLine(make(shared).remove),'これも消す1行をコピー')}`:'')
+   +(viaMarket?`<p>もう使わないときは、配布元の登録も消します。<b>ここから入れたSkillが残っていれば、それも消えます。</b></p>${block(oneLine(c.forget),'登録を消す1行をコピー')}`:'')
+   +left.map(k=>`<p>「${k.title}」：${k.leaves}</p>`).join('')
+   +(st.tool==='codex'?'<p>Claude Codeにも入れているSkillは、本体が残り、Codexからも使えるままです。</p>':'')));
+ }else if(st.tool==='claude-chat'&&market){
+  h.push(`<ol class="do">`,li('配布元を登録する',A.menu(['Plugins','Add','Add marketplace'])+`<p>この順に開き、「Add from a repository」に次を入れます。最初の1回だけです。</p><div class="ask"><span><code>${C.repo}</code></span>${cbtn(C.repo)}</div>`),
+  li('選んだSkillを追加する',A.list(ks.map(k=>k.id))+`<p>一覧から次の名前を探し、1件ずつ追加します。</p><div class="names">${ks.map(k=>`<code>${k.id}</code>`).join('')}</div>`),`</ol>`);
+  folds.push(fold('配布元を登録できないとき',`<p>ターミナルでZIPを作り、「Plugins」の「Add」から「Upload plugin」で1つずつ追加します。会社のアカウントでは、管理者が追加を止めていることがあります。</p>${block(oneLine(zips(ks)),'ZIPを作る1行をコピー')}`));
+ }else{
+  const chat=st.tool==='claude-chat';
+  h.push(`<ol class="do">`,li('ZIPを作る1行をコピーする',zipCopy(),1),li('ターミナルに貼り付けて、Enter',A.paste()+terminal+`<p><code>skill-zips</code> フォルダに${ks.length}件のZIPができます。</p>`),
+  li(`${TN[st.tool]}に追加する`,A.menu(chat?['Plugins','Add','Upload plugin']:['Skills','Add','Upload from your computer'])+`<p>この順に開き、ZIPを1つずつ選びます。項目の名前は、プランや会社の設定で変わることがあります。</p>${chat?'':'<p><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">OpenAI公式の手順</a></p>'}`),`</ol>`);
+  folds.push(fold('うまくいかないとき',`<ul><li>「git」が見つからない：<a href="https://git-scm.com/downloads">Git</a>を入れて、ターミナルを開き直します。</li><li>追加の項目がない：会社のアカウントでは、管理者が追加を止めていることがあります。</li><li>ZIPを作り直す：<code>skill-zips</code> フォルダを消し、ターミナルを開き直してから貼り付けます。</li></ul>`));
+ }
+ $('go').innerHTML=h.join('')+`<div class="folds">${folds.join('')}</div>`;
+}
+function drawTry(){
+ const r=resolve(st.cart,st.tool,by),ks=r.ok.map(i=>by[i]).filter(k=>st.cart.includes(k.id));
+ if(!ks.length){$('go').innerHTML=none();return}
+ $('go').innerHTML=`<h2 tabindex="-1">入れたSkillを、1つ試す</h2>
+ <p class="lead">Skillは、入れただけでは動きません。AIに頼んだときに、手順書として読まれます。気になるものを1つ選んで試してください。</p>
+ <ol class="guide nw-grid" data-cols="3"><li><b>例文をコピーする</b><span>下のカードから1つ選びます。</span></li><li><b>新しい会話に貼って送る</b><span>${TN[st.tool]}で、いつもの頼みごとと同じように送ります。</span></li><li><b>返事を絵と見比べる</b><span>絵は返ってくるものの例です。違う進め方なら、カードの最後の方法を試します。</span></li></ol>
+ <ul class="try">${ks.map(k=>{const v=invoke(k,st.tool,st.way),s=say(k,v);return `<li>${art(k)}<div><h3>${k.title}</h3><p>${k.effect}</p></div>
+  <div><h4>この文を送る</h4><div class="say"><p style="color:inherit">${esc(s)}</p>${cbtn(s,'例文をコピー','')}</div></div>
+  <p class="hint">${k.start==='manual'&&v?`名前（<code>${esc(v)}</code>）で呼び出したときだけ動きます。`:v?`うまく動かないとき：文の先頭に <code>${esc(v)}</code> を付けて送り直す`:`うまく動かないとき：「${esc(k.skill||k.id)}を使って」と書き足して送り直す`}</p></li>`}).join('')}</ul>`;
+}
+function draw(){texts=[];document.body.dataset.view=st.view;$('pick').hidden=st.view!=='pick';$('go').hidden=st.view==='pick';
+ if(!C.published){$('draft').hidden=st.view==='try';$('draft').innerHTML=`<span>${st.way==='now'?'公開前の試作です。今日から動く手順を出しています。':'公開した後の手順です。リポジトリを公開するまでは動きません。'}</span><button class="nw-btn nw-btn--s" data-set="way" data-v="${st.way==='now'?'market':'now'}">${st.way==='now'?'公開後の手順を見る':'今日から動く手順に戻す'}</button>`}
+
+ $('tools').innerHTML=T.map(([v,t])=>`<button class="nw-chip" data-tool="${v}" aria-pressed="${st.tool===v}">${t}</button>`).join('');
+ drawPick();if(st.view==='check')drawCheck();else if(st.view==='go')drawGo();else if(st.view==='try')drawTry();else $('go').innerHTML='';drawCart()}
+function jump(i){if(!document.querySelector(`#list details[data-id="${i}"]`)){st.axis='cat';st.cat='all';st.q='';$('q').value='';draw()}
+ const x=document.querySelector(`#list details[data-id="${i}"]`);x.open=true;x.scrollIntoView({block:'start'});x.querySelector('summary').focus({preventScroll:true})}
+function redraw(){const a=document.activeElement,s=a&&a!==document.body&&a.closest('button')&&[...a.attributes].filter(x=>x.name.startsWith('data-')&&x.name!=='data-copy').map(x=>`[${x.name}="${x.value}"]`).join(''),box=a&&a.closest('#cart,#list,#go,#sets,#axis,#cats,#tools,#bar,#draft');const y=box&&box.id;draw();if(!y)return;
+ const f=x=>{x?.focus({preventScroll:true});return x&&document.activeElement===x};(s&&f(document.querySelector(`#${y} ${s}`)))||f(box.querySelector('h2'))||f($('bar').querySelector('[data-sheet]'))}
+function sheet(on){st.sheet=on;draw();(on?$('cart').querySelector('h2'):$('bar').querySelector('[data-sheet]'))?.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.copy!==undefined)return void copy(texts[+d.copy],b);
+ if(d.undo!==undefined){undo&&undo();$('toasts').innerHTML='';undo=null}
+ else if(d.toggle){const i=d.toggle;st.cart=st.cart.includes(i)?st.cart.filter(x=>x!==i):[...st.cart,i]}
+ else if(d.setadd)st.cart=okIds([...st.cart,...D.sets.find(s=>s.id===d.setadd).items.filter(i=>usable(by[i]))]);
+ else if(d.add)st.cart=okIds([...st.cart,...d.add.split(' ').filter(i=>usable(by[i]))]);
+ else if(d.jump)return void jump(d.jump);
+ else if(d.tool)st.tool=d.tool;else if(d.cat)st.cat=d.cat;else if(d.axis){st.axis=d.axis;st.q='';$('q').value=''}else if(d.stack){st.stack=d.stack;st.q='';$('q').value=''}else if(d.set)st[d.set]=d.v;
+ else if(d.clear!==undefined){st.q='';$('q').value=''}
+ else if(d.view){st.view=d.view;st.sheet=false;draw();scrollTo(0,0);document.querySelector(st.view==='pick'?'#pick h2':'#go h2')?.focus({preventScroll:true});return}
+ else if(d.sheet!==undefined)return void sheet(!st.sheet);
+ else if(d.share!==undefined)return void copy(shareUrl(),b);
+ else if(d.empty!==undefined){const o=st.cart;st.cart=[];st.view='pick';st.sheet=false;toast('かごを空にしました',()=>{st.cart=o})}
+ else return;save();redraw()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.sheet)sheet(false)});
+$('q').addEventListener('input',e=>{st.q=e.target.value;texts=[];drawList()});
+addEventListener('hashchange',()=>{fromHash();draw()});
+D.items.forEach(k=>k.hay=[k.id,k.title,k.sum,k.use,k.ask,k.effect,k.by.name,D.categories.find(c=>c.id===k.cat).title,...D.stacks.filter(s=>[...s.core,...s.more].includes(k.id)).map(s=>s.title)].join(' ').toLowerCase());
+$('know').innerHTML=D.know.map(([t,b])=>`<div><dt>${t}</dt><dd>${b}</dd></div>`).join('');
+$('foot').innerHTML=`${C.tag}。★と更新日は${C.counted}の時点です。載せているのは各配布元のSkillで、本体はこのページに含みません。ライセンスは各配布元に従います。解説は<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>です。文字の表示にGoogle Fontsを使うので、開くとGoogleのサーバーに接続します。かごの中身は、このブラウザの中だけに保存します。`;
+fromHash();draw();
+}
+</script>
+</body>
+</html>
